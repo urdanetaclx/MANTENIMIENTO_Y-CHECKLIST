@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body {
       background: linear-gradient(180deg, #e7eff9 0%, #f4f7fb 100%);
       color: #0f172a;
       min-height: 100vh;
+      margin: 0;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
     .header-radial {
       background: radial-gradient(circle at top center, #102d63 0%, #06132b 85%);
@@ -24,20 +26,19 @@
       background: #ffffff;
       border-radius: 1.25rem;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .card-soft:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 30px -6px rgba(15, 23, 42, 0.12);
+    .card-soft:active {
+      transform: scale(0.99);
     }
     .btn-pill-blue {
       background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
-      color: #fff;
+      color: #ffffff;
     }
     .btn-pill-red {
       background: linear-gradient(135deg, #de0a26 0%, #b91c1c 100%);
-      color: #fff;
+      color: #ffffff;
     }
     .pill-section-blue {
       background: #1e40af;
@@ -47,17 +48,22 @@
       background: #de0a26;
       color: #ffffff;
     }
-    .touch-btn { min-height: 44px; }
+    .touch-btn {
+      min-height: 44px;
+      cursor: pointer;
+      user-select: none;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="pb-10">
+<body class="pb-12">
 
   <!-- ENCABEZADO CORPORATIVO -->
   <header class="header-radial text-white shadow-lg sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="mostrarVista('inicio')">
+      <div id="btnLogoInicio" class="flex items-center gap-3 cursor-pointer">
         <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
           🚛
         </div>
@@ -72,14 +78,14 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btnVolverInicio" onclick="mostrarVista('inicio')"
-          class="hidden touch-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+        <button type="button" id="btnVolverInicio"
+          class="hidden touch-btn px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
           <span>⬅️</span>
           <span>Inicio</span>
         </button>
         <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Guardado Local Activo
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          LocalStorage Activo
         </span>
       </div>
     </div>
@@ -109,7 +115,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Tarjeta Entrada a Mantenimiento -->
-          <div onclick="mostrarVista('mantenimiento')" class="card-soft p-5 sm:p-6 flex items-center gap-4 sm:gap-5 cursor-pointer">
+          <div id="cardIrMantenimiento" class="card-soft p-5 sm:p-6 flex items-center gap-4 sm:gap-5 cursor-pointer">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-blue-50 border-2 border-blue-100 flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-inner">
               🛠️
             </div>
@@ -129,7 +135,7 @@
           </div>
 
           <!-- Tarjeta Base de Datos de Flota -->
-          <div onclick="mostrarVista('flota')" class="card-soft p-5 sm:p-6 flex items-center gap-4 sm:gap-5 cursor-pointer">
+          <div id="cardIrFlota" class="card-soft p-5 sm:p-6 flex items-center gap-4 sm:gap-5 cursor-pointer">
             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-inner">
               📋
             </div>
@@ -162,7 +168,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- Check List CHUTO -->
-          <div onclick="abrirChecklist('CHUTO')" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
+          <div id="cardChkChuto" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
             <div class="w-24 h-24 rounded-full bg-red-50 border-2 border-red-100 flex items-center justify-center text-5xl mb-3 shadow-inner">
               🚛
             </div>
@@ -178,7 +184,7 @@
           </div>
 
           <!-- Check List VACUUM -->
-          <div onclick="abrirChecklist('VACUUM')" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
+          <div id="cardChkVacuum" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
             <div class="w-24 h-24 rounded-full bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-5xl mb-3 shadow-inner">
               🛢️
             </div>
@@ -194,7 +200,7 @@
           </div>
 
           <!-- Check List CISTERNA -->
-          <div onclick="abrirChecklist('CISTERNA')" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
+          <div id="cardChkCisterna" class="card-soft p-6 flex flex-col items-center text-center cursor-pointer">
             <div class="w-24 h-24 rounded-full bg-sky-50 border-2 border-sky-200 flex items-center justify-center text-5xl mb-3 shadow-inner">
               💧
             </div>
@@ -219,9 +225,1445 @@
             <span>Reportes y Respaldo</span>
           </span>
 
-          <button onclick="exportarExcelXLS()" class="touch-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+          <button type="button" id="btnExportarExcel" class="touch-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
             <span>📗</span>
             <span>Excel (.XLS)</span>
           </button>
 
-          <button onclick="enviarResumenGeneralWhatsApp()" class="touch-btn px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm
+          <button type="button" id="btnWhatsappFlotaInicio" class="touch-btn px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+            <span>📲</span>
+            <span>WhatsApp Flota</span>
+          </button>
+
+          <button type="button" id="btnExportarJSON" class="touch-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+            <span>💾</span>
+            <span>Respaldo JSON</span>
+          </button>
+
+          <label class="touch-btn px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition">
+            <span>📂</span>
+            <span>Cargar JSON</span>
+            <input type="file" id="inputImportarJSON" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <p class="text-center text-xs text-slate-500 mt-2.5 font-medium">
+          ✅ WhatsApp Integrado en cada proceso • Guarda automáticamente en Teléfono y PC
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 1: ENTRADA A MANTENIMIENTO                          -->
+    <!-- ========================================================= -->
+    <section id="vista-mantenimiento" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🛠️</span>
+            <span>REGISTRAR ENTRADA A MANTENIMIENTO</span>
+          </h2>
+          <p class="text-xs text-slate-500">Seleccione el equipo o agréguelo a la base de datos si no aparece en la lista.</p>
+        </div>
+        <button type="button" id="btnNuevoEqDesdeMnt" class="touch-btn px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+          <span>➕</span>
+          <span>Agregar Equipo a Base de Datos</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulario -->
+        <form id="formMantenimiento" class="lg:col-span-7 card-soft p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Equipo / Unidad *</label>
+              <select id="mntEquipoSelect" required
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tipo de Vehículo</label>
+              <input id="mntTipo" type="text" readonly
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 font-bold text-sm text-slate-700" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Fecha / Hora *</label>
+              <input id="mntFecha" type="datetime-local" required
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">KM / Horómetro</label>
+              <input id="mntKm" type="text" placeholder="Ej: 13526 o No marca"
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Ubicación</label>
+              <input id="mntUbicacion" type="text" placeholder="Ej: Lagunillas / La Salina"
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tipo de Mantenimiento *</label>
+              <select id="mntClase" required
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="CORRECTIVO (Falla / Fuera de Servicio)">CORRECTIVO (Falla / Fuera de Servicio)</option>
+                <option value="PREVENTIVO (Cambio Aceite / Filtros)">PREVENTIVO (Cambio Aceite / Filtros)</option>
+                <option value="SISTEMA DE VACÍO / BOMBA / VÁLVULAS">SISTEMA DE VACÍO / BOMBA / VÁLVULAS</option>
+                <option value="ELÉCTRICO / LUCES / BATERÍA">ELÉCTRICO / LUCES / BATERÍA</option>
+                <option value="FRENOS / NEUMÁTICO / CAUCHOS">FRENOS / NEUMÁTICO / CAUCHOS</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Estatus tras Ingreso *</label>
+              <select id="mntEstatusUnidad" required
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="FUERA DE SERVICIO">FUERA DE SERVICIO (En Taller)</option>
+                <option value="OPERATIVO">OPERATIVO (Con Observación)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Supervisor / Reporta</label>
+              <input id="mntSupervisor" type="text" value="Carlos Urdaneta"
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Chofer / Operador</label>
+              <input id="mntChofer" type="text" placeholder="Nombre del chofer"
+                class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Falla Reportada / Trabajo a Realizar *</label>
+            <textarea id="mntDescripcion" rows="3" required placeholder="Describa la falla, piezas requeridas o trabajo programado..."
+              class="w-full p-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+          </div>
+
+          <!-- Evidencia Fotográfica -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-300">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-slate-700">📸 Evidencia Fotográfica (Cámara o Galería)</span>
+              <label class="touch-btn px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                <span>📷</span>
+                <span>Tomar / Subir Fotos</span>
+                <input type="file" id="inputFotosMnt" accept="image/*" multiple capture="environment" class="hidden" />
+              </label>
+            </div>
+            <div id="previewFotosMnt" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-3"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="flex-1 touch-btn px-5 py-3 rounded-xl btn-pill-blue font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+              <span>💾</span>
+              <span>Guardar Entrada</span>
+            </button>
+            <button type="button" id="btnWhatsappBorradorMnt" class="touch-btn px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+              <span>📲</span>
+              <span>Enviar por WhatsApp</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Historial de Entradas a Mantenimiento -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase">Historial de Entradas</h3>
+            <button type="button" id="btnExcelHistorialMnt" class="text-xs font-bold text-emerald-700 hover:underline">📗 Exportar Excel</button>
+          </div>
+          <div id="listaOrdenesMnt" class="space-y-3 max-h-[680px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 2: CHECK LIST SEPARADO (CHUTO / VACUUM / CISTERNA)  -->
+    <!-- ========================================================= -->
+    <section id="vista-checklist" class="hidden space-y-5">
+      <!-- Selector de Sub-pestañas Independientes -->
+      <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto">
+          <button type="button" id="tabChk-CHUTO"
+            class="touch-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shrink-0">
+            <span>🚛</span>
+            <span>CHUTO (28)</span>
+          </button>
+          <button type="button" id="tabChk-VACUUM"
+            class="touch-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shrink-0">
+            <span>🛢️</span>
+            <span>VACUUM (18)</span>
+          </button>
+          <button type="button" id="tabChk-CISTERNA"
+            class="touch-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shrink-0">
+            <span>💧</span>
+            <span>CISTERNA (17)</span>
+          </button>
+        </div>
+
+        <button type="button" id="btnNuevoEqDesdeChk" class="touch-btn px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition">
+          <span>➕</span>
+          <span>Agregar Equipo a Base de Datos</span>
+        </button>
+      </div>
+
+      <!-- Datos de Cabecera del Check List -->
+      <div class="card-soft p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 id="tituloChecklistActivo" class="text-lg font-extrabold text-slate-900">CHECK LIST TÉCNICO</h2>
+            <p id="subtituloChecklistActivo" class="text-xs text-slate-500">Verificación individual por componente</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <span id="resumenOkBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">OK: 0</span>
+            <span id="resumenFallaBadge" class="px-3 py-1 rounded-full bg-red-100 text-red-800">FALLAS: 0</span>
+            <span id="resumenNaBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">N/A: 0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Equipo a Inspeccionar *</label>
+            <select id="chkEquipoSelect"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Inspector / Supervisor</label>
+            <input id="chkInspector" type="text" value="Carlos Urdaneta"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Chofer / Operador</label>
+            <input id="chkChofer" type="text" placeholder="Nombre del chofer"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">KM / Horómetro Actual</label>
+            <input id="chkKm" type="text" placeholder="Ej: 13526"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          </div>
+        </div>
+
+        <!-- Botón rápido marcar todos OK -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-semibold text-slate-500">Toque <b>OK</b>, <b>FALLA</b> o <b>N/A</b> en cada punto:</span>
+          <button type="button" id="btnMarcarTodosOK" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition">
+            ✅ Marcar Todos OK
+          </button>
+        </div>
+
+        <!-- Contenedor de Ítems del Check List -->
+        <div id="contenedorItemsChecklist" class="space-y-3"></div>
+
+        <!-- Fotos en Check List -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase text-slate-700">📸 Fotos de la Inspección (Opcional)</span>
+            <label class="touch-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <span>📷</span>
+              <span>Capturar / Subir Foto</span>
+              <input type="file" id="inputFotosChk" accept="image/*" multiple capture="environment" class="hidden" />
+            </label>
+          </div>
+          <div id="previewFotosChk" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mt-3"></div>
+        </div>
+
+        <!-- Acciones finales del Check List -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="btnGuardarChecklist" class="flex-1 touch-btn px-5 py-3 rounded-xl btn-pill-red font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+            <span>💾</span>
+            <span>Guardar Check List</span>
+          </button>
+
+          <button type="button" id="btnOrdenDesdeFallas" class="touch-btn px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+            <span>🛠️</span>
+            <span>Crear Orden con Fallas</span>
+          </button>
+
+          <button type="button" id="btnWhatsappChecklistActual" class="touch-btn px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+            <span>📲</span>
+            <span>Reportar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Historial de Check Lists de este tipo -->
+      <div class="space-y-3">
+        <h3 id="tituloHistorialChk" class="text-sm font-extrabold text-slate-800 uppercase px-1">Historial de Inspecciones</h3>
+        <div id="listaHistorialChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VISTA 3: BASE DE DATOS DE FLOTA (datos_base)              -->
+    <!-- ========================================================= -->
+    <section id="vista-flota" class="hidden space-y-5">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span>📋</span>
+            <span>BASE DE DATOS DE FLOTA (100% Editable)</span>
+          </h2>
+          <p class="text-xs text-slate-500">Modifique estatus, ubicación, KM/Horómetro o agregue nuevos equipos.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnNuevoEqDesdeFlota" class="touch-btn px-4 py-2.5 rounded-xl btn-pill-blue font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow">
+            <span>➕</span>
+            <span>Nuevo Equipo</span>
+          </button>
+          <button type="button" id="btnWhatsappFlotaVista" class="touch-btn px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow">
+            <span>📲</span>
+            <span>WhatsApp Flota</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="buscadorFlota" type="text" placeholder="🔍 Buscar por código, tipo, ubicación o novedad..."
+          class="flex-1 min-w-[220px] touch-btn px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium shadow-sm" />
+        <select id="filtroTipoFlota" class="touch-btn px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-bold shadow-sm">
+          <option value="TODOS">Todos los Tipos</option>
+          <option value="CHUTO">CHUTOS</option>
+          <option value="VACUUM">VACUUM</option>
+          <option value="CISTERNA">CISTERNAS</option>
+        </select>
+        <select id="filtroEstatusFlota" class="touch-btn px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-bold shadow-sm">
+          <option value="TODOS">Todos los Estatus</option>
+          <option value="OPERATIVO">OPERATIVO</option>
+          <option value="FUERA DE SERVICIO">FUERA DE SERVICIO</option>
+        </select>
+      </div>
+
+      <!-- Tarjetas de Equipos -->
+      <div id="contenedorFlota" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL RÁPIDO: AGREGAR EQUIPO A BASE DE DATOS              -->
+  <!-- ========================================================= -->
+  <div id="modalNuevoEquipo" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <span>➕</span>
+          <span>Agregar Equipo a Base de Datos</span>
+        </h3>
+        <button type="button" id="btnCerrarModalX" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+
+      <form id="formNuevoEquipo" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tipo *</label>
+            <select id="nuevoEqTipo" required class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="CHUTO">CHUTO</option>
+              <option value="VACUUM">VACUUM</option>
+              <option value="CISTERNA">CISTERNA</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Código / Placa *</label>
+            <input id="nuevoEqCodigo" type="text" required placeholder="Ej: 3590 o A80CW1J"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Estatus *</label>
+            <select id="nuevoEqEstatus" required class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="OPERATIVO">OPERATIVO</option>
+              <option value="FUERA DE SERVICIO">FUERA DE SERVICIO</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">KM / Horómetro</label>
+            <input id="nuevoEqKm" type="text" placeholder="Ej: 12450 o No marca"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Ubicación Actual</label>
+          <input id="nuevoEqUbicacion" type="text" value="LAGUNILLAS"
+            class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Asignación / Observación</label>
+          <input id="nuevoEqObs" type="text" placeholder="Ej: Trabajos programados / Tanque cargado / Falla..."
+            class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelarModalEq" class="touch-btn px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            Cancelar
+          </button>
+          <button type="submit" class="touch-btn px-5 py-2.5 rounded-xl btn-pill-blue font-extrabold text-sm shadow">
+            Guardar Equipo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toastNotif" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold border border-amber-400/40 text-center max-w-[92vw]">
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // =========================================================
+      // 1. DATOS BASE INICIALES (FLOTA REAL TLA)
+      // =========================================================
+      const FLOTA_INICIAL = [
+        { id: 'eq-3582', tipo: 'CHUTO', codigo: '3582', estatus: 'OPERATIVO', km: 'No marca', ubicacion: 'LA SALINA', observacion: 'Trabajos programados en La Salina' },
+        { id: 'eq-A78CW4J', tipo: 'CHUTO', codigo: 'A78CW4J', estatus: 'OPERATIVO', km: '13526', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-A78CW5J', tipo: 'CHUTO', codigo: 'A78CW5J', estatus: 'OPERATIVO', km: '1579.4', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-A79CW6J', tipo: 'CHUTO', codigo: 'A79CW6J', estatus: 'OPERATIVO', km: '3589.9', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-9003', tipo: 'CISTERNA', codigo: '9003', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
+        { id: 'eq-9006', tipo: 'CISTERNA', codigo: '9006', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
+        { id: 'eq-9004', tipo: 'CISTERNA', codigo: '9004', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas fuera de servicio' },
+        { id: 'eq-1933', tipo: 'VACUUM', codigo: '1933', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable' },
+        { id: 'eq-1935', tipo: 'VACUUM', codigo: '1935', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable Planta Eléctrica Punta Gorda' },
+        { id: 'eq-1928', tipo: 'VACUUM', codigo: '1928', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Coordinación Operacional' },
+        { id: 'eq-1927', tipo: 'VACUUM', codigo: '1927', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por correa mala y sistema eléctrico' },
+        { id: 'eq-1942', tipo: 'VACUUM', codigo: '1942', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por bomba de agua' }
+      ];
+
+      // =========================================================
+      // 2. PLANTILLAS SEPARADAS DE CHECK LIST POR VEHÍCULO
+      // =========================================================
+      const PLANTILLAS_CHECKLIST = {
+        CHUTO: [
+          { cat: 'Seguridad y Cabina', nombre: 'Cinturones de seguridad (Piloto y Copiloto)' },
+          { cat: 'Seguridad y Cabina', nombre: 'Corneta eléctrica' },
+          { cat: 'Seguridad y Cabina', nombre: 'Corneta de aire' },
+          { cat: 'Seguridad y Cabina', nombre: 'Radio transmisor VHF (Comunicación operacional)' },
+          { cat: 'Seguridad y Cabina', nombre: 'Radio reproductor / Audio cabina' },
+          { cat: 'Seguridad y Cabina', nombre: 'Limpiaparabrisas y plumillas' },
+          { cat: 'Seguridad y Cabina', nombre: 'Espejos retrovisores laterales y cóncavos' },
+          { cat: 'Seguridad y Cabina', nombre: 'Extintor de incendios cargado y vigente' },
+          { cat: 'Seguridad y Cabina', nombre: 'Triángulos / Conos de seguridad y botiquín' },
+          { cat: 'Seguridad y Cabina', nombre: 'Vidrios, parabrisas y cerraduras de puertas' },
+          { cat: 'Seguridad y Cabina', nombre: 'Tablero de instrumentos y manómetros de aire/aceite' },
+          { cat: 'Sistema de Luces', nombre: 'Luces delanteras bajas y altas' },
+          { cat: 'Sistema de Luces', nombre: 'Luces de cruce / direccionales e intermitentes' },
+          { cat: 'Sistema de Luces', nombre: 'Luces de freno (Stop) y retroceso' },
+          { cat: 'Sistema de Luces', nombre: 'Luces de posición, cocuyos y techo' },
+          { cat: 'Sistema de Luces', nombre: 'Alarma sonora de retroceso y baliza/coctelera' },
+          { cat: 'Frenos y Rodaje', nombre: 'Frenos de servicio (Pedal / Zapatas / Cámaras)' },
+          { cat: 'Frenos y Rodaje', nombre: 'Freno de emergencia / estacionamiento (Maxi-Brake)' },
+          { cat: 'Frenos y Rodaje', nombre: 'Freno de motor / retardador' },
+          { cat: 'Frenos y Rodaje', nombre: 'Sistema neumático (Compresor, tanques y purga)' },
+          { cat: 'Frenos y Rodaje', nombre: 'Dirección hidráulica (Nivel y ausencia de fugas)' },
+          { cat: 'Frenos y Rodaje', nombre: 'Cauchos delanteros (Presión, labrado y espárragos)' },
+          { cat: 'Frenos y Rodaje', nombre: 'Cauchos traseros / morochas (Presión y estado)' },
+          { cat: 'Motor y Acople', nombre: 'Nivel y estado de aceite de motor' },
+          { cat: 'Motor y Acople', nombre: 'Sistema de enfriamiento (Radiador, mangueras, correas)' },
+          { cat: 'Motor y Acople', nombre: 'Baterías, bornes y carga de alternador' },
+          { cat: 'Motor y Acople', nombre: 'Embrague, caja de velocidades y cardán' },
+          { cat: 'Motor y Acople', nombre: 'Quinta rueda, mangueras de aire y cable 7 vías' }
+        ],
+        VACUUM: [
+          { cat: 'Sistema de Vacío', nombre: 'Bomba de vacío (Lubricación, temperatura y ruido)' },
+          { cat: 'Sistema de Vacío', nombre: 'Toma de fuerza (PTO) / Motor auxiliar' },
+          { cat: 'Sistema de Vacío', nombre: 'Trampa primaria de humedad / flotador' },
+          { cat: 'Sistema de Vacío', nombre: 'Trampa secundaria y filtro depurador' },
+          { cat: 'Sistema de Vacío', nombre: 'Válvula de alivio de vacío y presión' },
+          { cat: 'Sistema de Vacío', nombre: 'Vacuómetro / Manómetro de lectura del tanque' },
+          { cat: 'Tanque y Válvulas', nombre: 'Válvula de succión trasera / lateral y sellos' },
+          { cat: 'Tanque y Válvulas', nombre: 'Válvula de descarga y compuerta trasera' },
+          { cat: 'Tanque y Válvulas', nombre: 'Visores de nivel del tanque limpios y sin fugas' },
+          { cat: 'Tanque y Válvulas', nombre: 'Mangueras de succión, acoples rápido (Camlock) y empacaduras' },
+          { cat: 'Tanque y Válvulas', nombre: 'Cuerpo del tanque (Sin grietas, abolladuras ni filtraciones)' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Sistema de frenos / cámaras de aire y ABS' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Luces traseras (Freno, cruce, posición y placa)' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Alarma de retroceso y cinta reflectiva' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Cable y pinza de puesta a tierra (Descarga estática)' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Cauchos, rines, espárragos y suspensión' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Patas de apoyo / gatos mecánicos y King Pin' },
+          { cat: 'Seguridad y Rodaje', nombre: 'Extintor PQS y bandeja antiderrame' }
+        ],
+        CISTERNA: [
+          { cat: 'Tanque y Válvulas', nombre: 'Cuerpo del tanque y mamparos (Sin fugas ni fisuras)' },
+          { cat: 'Tanque y Válvulas', nombre: 'Bocas de visita superiores (Manholes y empacaduras)' },
+          { cat: 'Tanque y Válvulas', nombre: 'Válvulas de fondo / emergencia internas' },
+          { cat: 'Tanque y Válvulas', nombre: 'Válvulas de descarga lateral / trasera' },
+          { cat: 'Tanque y Válvulas', nombre: 'Válvulas de venteo / alivio de presión y vacío' },
+          { cat: 'Tanque y Válvulas', nombre: 'Mangueras de trasiego y acoples rápidos' },
+          { cat: 'Tanque y Válvulas', nombre: 'Cajón de válvulas y bandeja recolectora' },
+          { cat: 'Seguridad Industrial', nombre: 'Cable y carrete de puesta a tierra funcional' },
+          { cat: 'Seguridad Industrial', nombre: 'Extintores PQS vigentes en ambos costados' },
+          { cat: 'Seguridad Industrial', nombre: 'Rombo de seguridad / identificación de producto' },
+          { cat: 'Seguridad Industrial', nombre: 'Pasarela superior antideslizante y escalera' },
+          { cat: 'Rodaje y Luces', nombre: 'Frenos de servicio / emergencia y mangueras de aire' },
+          { cat: 'Rodaje y Luces', nombre: 'Luces de freno (Stop), cruce y posición laterales' },
+          { cat: 'Rodaje y Luces', nombre: 'Alarma sonora de retroceso y cintas reflectivas' },
+          { cat: 'Rodaje y Luces', nombre: 'Cauchos, rines y espárragos completos' },
+          { cat: 'Rodaje y Luces', nombre: 'Suspensión, ballestas / bolsas de aire y ejes' },
+          { cat: 'Rodaje y Luces', nombre: 'Patas de apoyo y plato / King Pin de enganche' }
+        ]
+      };
+
+      // =========================================================
+      // 3. ESTADO GLOBAL Y PERSISTENCIA
+      // =========================================================
+      const STORAGE_KEYS = {
+        flota: 'tla_flota_datos_base_v3',
+        ordenes: 'tla_ordenes_mantenimiento_v3',
+        checklists: 'tla_checklists_inspeccion_v3'
+      };
+
+      let datosBase = [];
+      let ordenesMantenimiento = [];
+      let historialChecklists = [];
+      let fotosTempMnt = [];
+      let fotosTempChk = [];
+      let tipoChecklistActual = 'CHUTO';
+      let estadoItemsChecklist = {};
+      let origenModalEquipo = 'flota';
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function cargarDatosLocalStorage() {
+        try {
+          const f = localStorage.getItem(STORAGE_KEYS.flota);
+          datosBase = f ? JSON.parse(f) : JSON.parse(JSON.stringify(FLOTA_INICIAL));
+          if (!f) localStorage.setItem(STORAGE_KEYS.flota, JSON.stringify(datosBase));
+
+          const o = localStorage.getItem(STORAGE_KEYS.ordenes);
+          ordenesMantenimiento = o ? JSON.parse(o) : [];
+
+          const c = localStorage.getItem(STORAGE_KEYS.checklists);
+          historialChecklists = c ? JSON.parse(c) : [];
+        } catch (e) {
+          datosBase = JSON.parse(JSON.stringify(FLOTA_INICIAL));
+          ordenesMantenimiento = [];
+          historialChecklists = [];
+        }
+      }
+
+      function guardarTodoLocalStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.flota, JSON.stringify(datosBase));
+          localStorage.setItem(STORAGE_KEYS.ordenes, JSON.stringify(ordenesMantenimiento));
+          localStorage.setItem(STORAGE_KEYS.checklists, JSON.stringify(historialChecklists));
+        } catch (e) {
+          mostrarToast('⚠️ Almacenamiento lleno. Exporte respaldo JSON y reduzca fotos.');
+        }
+        actualizarContadoresInicio();
+      }
+
+      function mostrarToast(msg) {
+        const t = document.getElementById('toastNotif');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+      }
+
+      // =========================================================
+      // 4. NAVEGACIÓN ENTRE VISTAS
+      // =========================================================
+      function mostrarVista(vista) {
+        ['inicio', 'mantenimiento', 'checklist', 'flota'].forEach(v => {
+          const sec = document.getElementById(`vista-${v}`);
+          if (sec) sec.classList.add('hidden');
+        });
+        const target = document.getElementById(`vista-${vista}`);
+        if (target) target.classList.remove('hidden');
+
+        const btnVolver = document.getElementById('btnVolverInicio');
+        if (vista === 'inicio') {
+          btnVolver.classList.add('hidden');
+          actualizarContadoresInicio();
+        } else {
+          btnVolver.classList.remove('hidden');
+        }
+
+        if (vista === 'mantenimiento') {
+          poblarSelectEquiposMnt();
+          renderizarOrdenesMnt();
+        } else if (vista === 'flota') {
+          renderizarFlota();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function actualizarContadoresInicio() {
+        document.getElementById('badgeOrdenesCount').textContent = ordenesMantenimiento.length;
+        document.getElementById('badgeFlotaCount').textContent = datosBase.length;
+
+        const cChuto = historialChecklists.filter(x => x.tipo === 'CHUTO').length;
+        const cVacuum = historialChecklists.filter(x => x.tipo === 'VACUUM').length;
+        const cCisterna = historialChecklists.filter(x => x.tipo === 'CISTERNA').length;
+
+        document.getElementById('countCheckChuto').textContent = `${cChuto} inspecciones guardadas`;
+        document.getElementById('countCheckVacuum').textContent = `${cVacuum} inspecciones guardadas`;
+        document.getElementById('countCheckCisterna').textContent = `${cCisterna} inspecciones guardadas`;
+      }
+
+      // =========================================================
+      // 5. COMPRESIÓN DE IMÁGENES EN CANVAS
+      // =========================================================
+      function comprimirImagenArchivo(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // =========================================================
+      // 6. MÓDULO: ENTRADA A MANTENIMIENTO
+      // =========================================================
+      function setFechaActualMnt() {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('mntFecha').value = now.toISOString().slice(0, 16);
+      }
+
+      function poblarSelectEquiposMnt(idSeleccionar = null) {
+        const sel = document.getElementById('mntEquipoSelect');
+        const previo = idSeleccionar || sel.value;
+        sel.innerHTML = datosBase.map(eq =>
+          `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — [${escapeHtml(eq.estatus)}]</option>`
+        ).join('');
+        if (previo && datosBase.some(e => e.id === previo)) sel.value = previo;
+        alSeleccionarEquipoMnt();
+      }
+
+      function alSeleccionarEquipoMnt() {
+        const id = document.getElementById('mntEquipoSelect').value;
+        const eq = datosBase.find(e => e.id === id);
+        if (!eq) return;
+        document.getElementById('mntTipo').value = eq.tipo;
+        document.getElementById('mntKm').value = eq.km || '';
+        document.getElementById('mntUbicacion').value = eq.ubicacion || '';
+      }
+
+      function renderizarPreviewFotosMnt() {
+        const cont = document.getElementById('previewFotosMnt');
+        cont.innerHTML = fotosTempMnt.map((src, idx) => `
+          <div class="relative rounded-xl overflow-hidden border border-slate-300 aspect-square bg-white">
+            <img src="${src}" class="w-full h-full object-cover" />
+            <button type="button" data-del-foto-mnt="${idx}"
+              class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function renderizarOrdenesMnt() {
+        const cont = document.getElementById('listaOrdenesMnt');
+        if (!ordenesMantenimiento.length) {
+          cont.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">No hay entradas a mantenimiento registradas aún.</div>`;
+          return;
+        }
+
+        cont.innerHTML = ordenesMantenimiento.map((ord, idx) => `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${escapeHtml(ord.id)}</span>
+                <h4 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(ord.tipo)} ${escapeHtml(ord.codigo)}</h4>
+                <p class="text-[11px] text-slate-500">${escapeHtml((ord.fecha || '').replace('T', ' '))} • ${escapeHtml(ord.ubicacion)}</p>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${ord.estatusUnidad === 'OPERATIVO' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${escapeHtml(ord.estatusUnidad)}
+              </span>
+            </div>
+
+            <p class="text-xs font-bold text-slate-700">${escapeHtml(ord.clase)}</p>
+            <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 whitespace-pre-line">${escapeHtml(ord.descripcion)}</p>
+
+            ${ord.fotos && ord.fotos.length ? `
+              <div class="flex gap-2 overflow-x-auto py-1">
+                ${ord.fotos.map(f => `<img src="${f}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0" />`).join('')}
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <button type="button" data-wa-ord="${idx}" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold flex items-center gap-1.5">
+                <span>📲</span>
+                <span>Enviar WhatsApp</span>
+              </button>
+              <button type="button" data-del-ord="${idx}" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">Eliminar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // =========================================================
+      // 7. MÓDULO: CHECK LIST SEPARADO
+      // =========================================================
+      function abrirChecklist(tipo) {
+        mostrarVista('checklist');
+        cambiarTipoChecklist(tipo);
+      }
+
+      function cambiarTipoChecklist(tipo, idEquipoSeleccionar = null) {
+        tipoChecklistActual = tipo;
+
+        ['CHUTO', 'VACUUM', 'CISTERNA'].forEach(t => {
+          const btn = document.getElementById(`tabChk-${t}`);
+          if (t === tipo) {
+            btn.className = 'touch-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shrink-0 btn-pill-red shadow';
+          } else {
+            btn.className = 'touch-btn px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-2 transition shrink-0 bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
+        });
+
+        const items = PLANTILLAS_CHECKLIST[tipo] || [];
+        document.getElementById('tituloChecklistActivo').textContent = `CHECK LIST TÉCNICO — ${tipo} (${items.length} PUNTOS)`;
+        document.getElementById('subtituloChecklistActivo').textContent =
+          tipo === 'CHUTO' ? 'Revisión de cabina, cinturones, cornetas, radios, luces, frenos y acople' :
+          tipo === 'VACUUM' ? 'Revisión de bomba de vacío, trampas, vacuómetro, válvulas y seguridad' :
+          'Revisión de tanque cisterna, válvulas de fondo, descarga, venteo y puesta a tierra';
+
+        const sel = document.getElementById('chkEquipoSelect');
+        const filtrados = datosBase.filter(e => e.tipo === tipo);
+        const lista = filtrados.length ? filtrados : datosBase;
+
+        sel.innerHTML = lista.map(eq =>
+          `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — [${escapeHtml(eq.estatus)}]</option>`
+        ).join('');
+        if (idEquipoSeleccionar && lista.some(e => e.id === idEquipoSeleccionar)) {
+          sel.value = idEquipoSeleccionar;
+        }
+        alSeleccionarEquipoChk();
+
+        estadoItemsChecklist = {};
+        items.forEach((_, idx) => {
+          estadoItemsChecklist[idx] = { estado: '', obs: '' };
+        });
+
+        fotosTempChk = [];
+        renderizarPreviewFotosChk();
+        renderizarItemsChecklist();
+        renderizarHistorialChecklist();
+      }
+
+      function alSeleccionarEquipoChk() {
+        const id = document.getElementById('chkEquipoSelect').value;
+        const eq = datosBase.find(e => e.id === id);
+        if (eq) document.getElementById('chkKm').value = eq.km || '';
+      }
+
+      function renderizarItemsChecklist() {
+        const items = PLANTILLAS_CHECKLIST[tipoChecklistActual] || [];
+        const cont = document.getElementById('contenedorItemsChecklist');
+
+        let catActual = '';
+        let html = '';
+
+        items.forEach((item, idx) => {
+          if (item.cat !== catActual) {
+            catActual = item.cat;
+            html += `<div class="pt-2 pb-1"><span class="text-xs font-extrabold uppercase tracking-wider text-blue-900 bg-blue-50 px-3 py-1 rounded-lg border border-blue-200">${escapeHtml(catActual)}</span></div>`;
+          }
+
+          const est = estadoItemsChecklist[idx]?.estado || '';
+          const obs = estadoItemsChecklist[idx]?.obs || '';
+
+          html += `
+            <div class="p-3.5 rounded-xl border ${est === 'FALLA' ? 'border-red-300 bg-red-50/40' : est === 'OK' ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-white'} space-y-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="text-xs sm:text-sm font-bold text-slate-800">
+                  <span class="text-slate-400 mr-1">${idx + 1}.</span> ${escapeHtml(item.nombre)}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-chk-idx="${idx}" data-chk-val="OK"
+                    class="touch-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold border transition ${est === 'OK' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'}">
+                    ✔️ OK
+                  </button>
+                  <button type="button" data-chk-idx="${idx}" data-chk-val="FALLA"
+                    class="touch-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold border transition ${est === 'FALLA' ? 'bg-[#de0a26] text-white border-[#de0a26] shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-red-50'}">
+                    ⚠️ FALLA
+                  </button>
+                  <button type="button" data-chk-idx="${idx}" data-chk-val="N/A"
+                    class="touch-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold border transition ${est === 'N/A' ? 'bg-slate-700 text-white border-slate-700 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                    N/A
+                  </button>
+                </div>
+              </div>
+              ${est === 'FALLA' || obs ? `
+                <input type="text" data-chk-obs-idx="${idx}" value="${escapeHtml(obs)}"
+                  placeholder="Detalle de la falla o novedad en este punto..."
+                  class="w-full px-3 py-2 rounded-lg border border-red-200 bg-white text-xs font-medium focus:outline-none focus:ring-2 focus:ring-red-500" />
+              ` : ''}
+            </div>
+          `;
+        });
+
+        cont.innerHTML = html;
+        actualizarContadoresChecklist();
+      }
+
+      function actualizarContadoresChecklist() {
+        let ok = 0, falla = 0, na = 0;
+        Object.values(estadoItemsChecklist).forEach(v => {
+          if (v.estado === 'OK') ok++;
+          else if (v.estado === 'FALLA') falla++;
+          else if (v.estado === 'N/A') na++;
+        });
+        document.getElementById('resumenOkBadge').textContent = `OK: ${ok}`;
+        document.getElementById('resumenFallaBadge').textContent = `FALLAS: ${falla}`;
+        document.getElementById('resumenNaBadge').textContent = `N/A: ${na}`;
+      }
+
+      function renderizarPreviewFotosChk() {
+        const cont = document.getElementById('previewFotosChk');
+        cont.innerHTML = fotosTempChk.map((src, idx) => `
+          <div class="relative rounded-xl overflow-hidden border border-slate-300 aspect-square bg-white">
+            <img src="${src}" class="w-full h-full object-cover" />
+            <button type="button" data-del-foto-chk="${idx}"
+              class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">✕</button>
+          </div>
+        `).join('');
+      }
+
+      function recopilarDatosChecklistActual() {
+        const idEq = document.getElementById('chkEquipoSelect').value;
+        const eq = datosBase.find(x => x.id === idEq);
+        const items = PLANTILLAS_CHECKLIST[tipoChecklistActual] || [];
+
+        const detalle = items.map((it, idx) => ({
+          categoria: it.cat,
+          nombre: it.nombre,
+          estado: estadoItemsChecklist[idx]?.estado || 'SIN REVISAR',
+          obs: estadoItemsChecklist[idx]?.obs || ''
+        }));
+
+        const fallas = detalle.filter(d => d.estado === 'FALLA');
+        const okCount = detalle.filter(d => d.estado === 'OK').length;
+
+        return {
+          id: 'CHK-' + Date.now().toString().slice(-6),
+          tipo: tipoChecklistActual,
+          equipoId: eq ? eq.id : '',
+          codigo: eq ? eq.codigo : 'N/A',
+          fecha: new Date().toLocaleString('es-VE'),
+          inspector: document.getElementById('chkInspector').value.trim(),
+          chofer: document.getElementById('chkChofer').value.trim(),
+          km: document.getElementById('chkKm').value.trim(),
+          okCount,
+          fallasCount: fallas.length,
+          fallas,
+          detalle,
+          fotos: [...fotosTempChk]
+        };
+      }
+
+      function renderizarHistorialChecklist() {
+        const cont = document.getElementById('listaHistorialChecklist');
+        document.getElementById('tituloHistorialChk').textContent = `Historial de Check List — ${tipoChecklistActual}`;
+
+        const filtrados = historialChecklists.filter(c => c.tipo === tipoChecklistActual);
+        if (!filtrados.length) {
+          cont.innerHTML = `<div class="col-span-full bg-white p-5 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">No hay inspecciones guardadas para ${tipoChecklistActual}.</div>`;
+          return;
+        }
+
+        cont.innerHTML = filtrados.map(chk => {
+          const globalIdx = historialChecklists.findIndex(x => x.id === chk.id);
+          return `
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-800">${escapeHtml(chk.id)}</span>
+                  <h4 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(chk.tipo)} ${escapeHtml(chk.codigo)}</h4>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(chk.fecha)} • Inspector: ${escapeHtml(chk.inspector)}</p>
+                </div>
+                <div class="text-right text-xs font-extrabold">
+                  <span class="block text-emerald-700">OK: ${chk.okCount}</span>
+                  <span class="block text-red-600">Fallas: ${chk.fallasCount}</span>
+                </div>
+              </div>
+
+              ${chk.fallas.length ? `
+                <div class="bg-red-50 p-2.5 rounded-xl border border-red-100 text-xs text-red-900 space-y-1">
+                  <p class="font-extrabold">Fallas detectadas:</p>
+                  ${chk.fallas.map(f => `<p>• ${escapeHtml(f.nombre)}${f.obs ? ': ' + escapeHtml(f.obs) : ''}</p>`).join('')}
+                </div>
+              ` : `<p class="text-xs text-emerald-700 font-semibold">✅ Inspección aprobada sin fallas.</p>`}
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <button type="button" data-wa-chk="${globalIdx}" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold flex items-center gap-1.5">
+                  <span>📲</span>
+                  <span>WhatsApp</span>
+                </button>
+                <button type="button" data-del-chk="${globalIdx}" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">Eliminar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================
+      // 8. MÓDULO: BASE DE DATOS DE FLOTA Y ALTA RÁPIDA
+      // =========================================================
+      function abrirModalNuevoEquipo(origen) {
+        origenModalEquipo = origen;
+        if (origen === 'checklist') {
+          document.getElementById('nuevoEqTipo').value = tipoChecklistActual;
+        }
+        document.getElementById('nuevoEqCodigo').value = '';
+        document.getElementById('nuevoEqKm').value = '';
+        document.getElementById('nuevoEqObs').value = '';
+        document.getElementById('modalNuevoEquipo').classList.remove('hidden');
+      }
+
+      function cerrarModalNuevoEquipo() {
+        document.getElementById('modalNuevoEquipo').classList.add('hidden');
+      }
+
+      function renderizarFlota() {
+        const q = (document.getElementById('buscadorFlota').value || '').toLowerCase();
+        const fTipo = document.getElementById('filtroTipoFlota').value;
+        const fEst = document.getElementById('filtroEstatusFlota').value;
+
+        const filtrados = datosBase.filter(eq => {
+          const matchTexto = `${eq.tipo} ${eq.codigo} ${eq.ubicacion} ${eq.observacion}`.toLowerCase().includes(q);
+          const matchTipo = fTipo === 'TODOS' || eq.tipo === fTipo;
+          const matchEst = fEst === 'TODOS' || eq.estatus === fEst;
+          return matchTexto && matchTipo && matchEst;
+        });
+
+        const cont = document.getElementById('contenedorFlota');
+        cont.innerHTML = filtrados.map(eq => {
+          const idx = datosBase.findIndex(x => x.id === eq.id);
+          const op = eq.estatus === 'OPERATIVO';
+          return `
+            <div class="card-soft p-4 space-y-3 border-l-4 ${op ? 'border-l-emerald-500' : 'border-l-red-600'}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">${eq.tipo === 'CHUTO' ? '🚛' : eq.tipo === 'VACUUM' ? '🛢️' : '💧'}</span>
+                  <div>
+                    <span class="text-[11px] font-extrabold text-slate-400 uppercase">${escapeHtml(eq.tipo)}</span>
+                    <h4 class="text-base font-extrabold text-slate-900 leading-none">${escapeHtml(eq.codigo)}</h4>
+                  </div>
+                </div>
+
+                <select data-flota-idx="${idx}" data-flota-campo="estatus"
+                  class="px-2.5 py-1.5 rounded-full text-xs font-extrabold border ${op ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-800 border-red-200'}">
+                  <option value="OPERATIVO" ${op ? 'selected' : ''}>OPERATIVO</option>
+                  <option value="FUERA DE SERVICIO" ${!op ? 'selected' : ''}>FUERA DE SERVICIO</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase">Ubicación</label>
+                  <input type="text" data-flota-idx="${idx}" data-flota-campo="ubicacion" value="${escapeHtml(eq.ubicacion)}"
+                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800 bg-slate-50" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase">KM / Horómetro</label>
+                  <input type="text" data-flota-idx="${idx}" data-flota-campo="km" value="${escapeHtml(eq.km)}"
+                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800 bg-slate-50" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase">Asignación / Novedad</label>
+                <input type="text" data-flota-idx="${idx}" data-flota-campo="observacion" value="${escapeHtml(eq.observacion)}"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700" />
+              </div>
+
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                <button type="button" data-wa-eq="${idx}" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold flex items-center gap-1">
+                  <span>📲</span>
+                  <span>WhatsApp</span>
+                </button>
+                <button type="button" data-del-eq="${idx}" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">Eliminar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function enviarResumenGeneralWhatsApp() {
+        const op = datosBase.filter(e => e.estatus === 'OPERATIVO');
+        const fs = datosBase.filter(e => e.estatus !== 'OPERATIVO');
+
+        const txtOp = op.map(e => `✅ ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
+        const txtFs = fs.map(e => `🔴 ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
+
+        const texto = [
+          `📊 *REPORTE CONSOLIDADO DE FLOTA TLA*`,
+          `Total: ${datosBase.length} | Operativos: ${op.length} | Fuera de Servicio: ${fs.length}`,
+          ``,
+          `*UNIDADES OPERATIVAS (${op.length}):*`,
+          txtOp || 'Ninguna',
+          ``,
+          `*FUERA DE SERVICIO (${fs.length}):*`,
+          txtFs || 'Ninguna'
+        ].join('\n');
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+      }
+
+      // =========================================================
+      // 9. EXPORTACIÓN EXCEL (.XLS) Y RESPALDO .JSON
+      // =========================================================
+      function exportarExcelXLS() {
+        const html = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+          <head><meta charset="UTF-8"></head><body>
+          <h3>BASE DE DATOS DE FLOTA TLA</h3>
+          <table border="1">
+            <tr style="background:#06132b;color:#fff;font-weight:bold;">
+              <th>TIPO</th><th>CODIGO</th><th>ESTATUS</th><th>KM / HOROMETRO</th><th>UBICACION</th><th>OBSERVACION</th>
+            </tr>
+            ${datosBase.map(e => `<tr><td>${escapeHtml(e.tipo)}</td><td>${escapeHtml(e.codigo)}</td><td>${escapeHtml(e.estatus)}</td><td>${escapeHtml(e.km)}</td><td>${escapeHtml(e.ubicacion)}</td><td>${escapeHtml(e.observacion)}</td></tr>`).join('')}
+          </table>
+          <br/>
+          <h3>ENTRADAS A MANTENIMIENTO</h3>
+          <table border="1">
+            <tr style="background:#1e40af;color:#fff;font-weight:bold;">
+              <th>ORDEN</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>KM</th><th>UBICACION</th><th>CLASE</th><th>ESTATUS</th><th>SUPERVISOR</th><th>DESCRIPCION</th>
+            </tr>
+            ${ordenesMantenimiento.map(o => `<tr><td>${escapeHtml(o.id)}</td><td>${escapeHtml(o.tipo)}</td><td>${escapeHtml(o.codigo)}</td><td>${escapeHtml(o.fecha)}</td><td>${escapeHtml(o.km)}</td><td>${escapeHtml(o.ubicacion)}</td><td>${escapeHtml(o.clase)}</td><td>${escapeHtml(o.estatusUnidad)}</td><td>${escapeHtml(o.supervisor)}</td><td>${escapeHtml(o.descripcion)}</td></tr>`).join('')}
+          </table>
+          <br/>
+          <h3>CHECK LISTS REALIZADOS</h3>
+          <table border="1">
+            <tr style="background:#de0a26;color:#fff;font-weight:bold;">
+              <th>ID</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>INSPECTOR</th><th>PUNTOS OK</th><th>FALLAS</th><th>DETALLE FALLAS</th>
+            </tr>
+            ${historialChecklists.map(c => `<tr><td>${escapeHtml(c.id)}</td><td>${escapeHtml(c.tipo)}</td><td>${escapeHtml(c.codigo)}</td><td>${escapeHtml(c.fecha)}</td><td>${escapeHtml(c.inspector)}</td><td>${c.okCount}</td><td>${c.fallasCount}</td><td>${escapeHtml(c.fallas.map(f => f.nombre).join('; '))}</td></tr>`).join('')}
+          </table>
+          </body></html>
+        `;
+
+        const blob = new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Reporte_Mantenimiento_TLA_${new Date().toISOString().slice(0, 10)}.xls`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        mostrarToast('📗 Archivo Excel (.XLS) descargado');
+      }
+
+      function exportarJSON() {
+        const payload = {
+          fechaRespaldo: new Date().toISOString(),
+          datosBase,
+          ordenesMantenimiento,
+          historialChecklists
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Respaldo_TLA_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        mostrarToast('💾 Respaldo JSON descargado');
+      }
+
+      // =========================================================
+      // 10. ASIGNACIÓN DE EVENTOS (100% INTERACTIVO)
+      // =========================================================
+      document.getElementById('btnLogoInicio').addEventListener('click', () => mostrarVista('inicio'));
+      document.getElementById('btnVolverInicio').addEventListener('click', () => mostrarVista('inicio'));
+
+      // Tarjetas del inicio
+      document.getElementById('cardIrMantenimiento').addEventListener('click', () => mostrarVista('mantenimiento'));
+      document.getElementById('cardIrFlota').addEventListener('click', () => mostrarVista('flota'));
+      document.getElementById('cardChkChuto').addEventListener('click', () => abrirChecklist('CHUTO'));
+      document.getElementById('cardChkVacuum').addEventListener('click', () => abrirChecklist('VACUUM'));
+      document.getElementById('cardChkCisterna').addEventListener('click', () => abrirChecklist('CISTERNA'));
+
+      // Barra de reportes
+      document.getElementById('btnExportarExcel').addEventListener('click', exportarExcelXLS);
+      document.getElementById('btnWhatsappFlotaInicio').addEventListener('click', enviarResumenGeneralWhatsApp);
+      document.getElementById('btnExportarJSON').addEventListener('click', exportarJSON);
+      document.getElementById('inputImportarJSON').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (Array.isArray(data.datosBase)) datosBase = data.datosBase;
+            if (Array.isArray(data.ordenesMantenimiento)) ordenesMantenimiento = data.ordenesMantenimiento;
+            if (Array.isArray(data.historialChecklists)) historialChecklists = data.historialChecklists;
+            guardarTodoLocalStorage();
+            mostrarVista('inicio');
+            mostrarToast('✅ Respaldo JSON restaurado correctamente');
+          } catch (err) {
+            mostrarToast('⚠️ Error al leer el archivo JSON');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Eventos Mantenimiento
+      document.getElementById('btnNuevoEqDesdeMnt').addEventListener('click', () => abrirModalNuevoEquipo('mantenimiento'));
+      document.getElementById('mntEquipoSelect').addEventListener('change', alSeleccionarEquipoMnt);
+      document.getElementById('btnExcelHistorialMnt').addEventListener('click', exportarExcelXLS);
+
+      document.getElementById('inputFotosMnt').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const b64 = await comprimirImagenArchivo(file);
+          fotosTempMnt.push(b64);
+        }
+        e.target.value = '';
+        renderizarPreviewFotosMnt();
+      });
+
+      document.getElementById('previewFotosMnt').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-foto-mnt]');
+        if (!btn) return;
+        fotosTempMnt.splice(Number(btn.dataset.delFotoMnt), 1);
+        renderizarPreviewFotosMnt();
+      });
+
+      document.getElementById('formMantenimiento').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idEq = document.getElementById('mntEquipoSelect').value;
+        const eq = datosBase.find(x => x.id === idEq);
+        if (!eq) return;
+
+        const nuevoEstatus = document.getElementById('mntEstatusUnidad').value;
+        const kmVal = document.getElementById('mntKm').value.trim() || eq.km;
+        const ubiVal = document.getElementById('mntUbicacion').value.trim() || eq.ubicacion;
+        const descVal = document.getElementById('mntDescripcion').value.trim();
+
+        const orden = {
+          id: 'ORD-' + Date.now().toString().slice(-6),
+          equipoId: eq.id,
+          tipo: eq.tipo,
+          codigo: eq.codigo,
+          fecha: document.getElementById('mntFecha').value,
+          km: kmVal,
+          ubicacion: ubiVal,
+          clase: document.getElementById('mntClase').value,
+          estatusUnidad: nuevoEstatus,
+          supervisor: document.getElementById('mntSupervisor').value.trim(),
+          chofer: document.getElementById('mntChofer').value.trim(),
+          descripcion: descVal,
+          fotos: [...fotosTempMnt]
+        };
+
+        ordenesMantenimiento.unshift(orden);
+        eq.estatus = nuevoEstatus;
+        eq.km = kmVal;
+        eq.ubicacion = ubiVal;
+        eq.observacion = descVal;
+
+        guardarTodoLocalStorage();
+        poblarSelectEquiposMnt(eq.id);
+        renderizarOrdenesMnt();
+
+        document.getElementById('mntDescripcion').value = '';
+        fotosTempMnt = [];
+        renderizarPreviewFotosMnt();
+        setFechaActualMnt();
+        mostrarToast(`✅ Entrada ${orden.id} guardada para ${eq.tipo} ${eq.codigo}`);
+      });
+
+      document.getElementById('btnWhatsappBorradorMnt').addEventListener('click', () => {
+        const idEq = document.getElementById('mntEquipoSelect').value;
+        const eq = datosBase.find(x => x.id === idEq);
+        if (!eq) return;
+
+        const texto = [
+          `🛠️ *REPORTE ENTRADA A MANTENIMIENTO - TLA*`,
+          `🚛 *Unidad:* ${eq.tipo} ${eq.codigo}`,
+          `📍 *Ubicación:* ${document.getElementById('mntUbicacion').value || eq.ubicacion}`,
+          `⏱️ *KM/Horómetro:* ${document.getElementById('mntKm').value || eq.km}`,
+          `🔧 *Tipo Mnt:* ${document.getElementById('mntClase').value}`,
+          `🚦 *Estatus:* ${document.getElementById('mntEstatusUnidad').value}`,
+          `👤 *Supervisor:* ${document.getElementById('mntSupervisor').value}`,
+          `📝 *Detalle:* ${document.getElementById('mntDescripcion').value || 'Sin observaciones'}`
+        ].join('\n');
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+      });
+
+      document.getElementById('listaOrdenesMnt').addEventListener('click', (e) => {
+        const btnWa = e.target.closest('[data-wa-ord]');
+        if (btnWa) {
+          const ord = ordenesMantenimiento[Number(btnWa.dataset.waOrd)];
+          if (!ord) return;
+          const texto = [
+            `🛠️ *ENTRADA A MANTENIMIENTO (${ord.id}) - TLA*`,
+            `🚛 *Unidad:* ${ord.tipo} ${ord.codigo}`,
+            `📅 *Fecha:* ${(ord.fecha || '').replace('T', ' ')}`,
+            `📍 *Ubicación:* ${ord.ubicacion}`,
+            `⏱️ *KM/Horómetro:* ${ord.km}`,
+            `🔧 *Tipo Mnt:* ${ord.clase}`,
+            `🚦 *Estatus:* ${ord.estatusUnidad}`,
+            `👤 *Supervisor:* ${ord.supervisor}`,
+            `📝 *Detalle:* ${ord.descripcion}`
+          ].join('\n');
+          window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+          return;
+        }
+
+        const btnDel = e.target.closest('[data-del-ord]');
+        if (btnDel) {
+          ordenesMantenimiento.splice(Number(btnDel.dataset.delOrd), 1);
+          guardarTodoLocalStorage();
+          renderizarOrdenesMnt();
+          mostrarToast('🗑️ Registro eliminado');
+        }
+      });
+
+      // Eventos Check List
+      document.getElementById('tabChk-CHUTO').addEventListener('click', () => cambiarTipoChecklist('CHUTO'));
+      document.getElementById('tabChk-VACUUM').addEventListener('click', () => cambiarTipoChecklist('VACUUM'));
+      document.getElementById('tabChk-CISTERNA').addEventListener('click', () => cambiarTipoChecklist('CISTERNA'));
+      document.getElementById('btnNuevoEqDesdeChk').addEventListener('click', () => abrirModalNuevoEquipo('checklist'));
+      document.getElementById('chkEquipoSelect').addEventListener('change', alSeleccionarEquipoChk);
+
+      document.getElementById('btnMarcarTodosOK').addEventListener('click', () => {
+        const items = PLANTILLAS_CHECKLIST[tipoChecklistActual] || [];
+        items.forEach((_, idx) => { estadoItemsChecklist[idx].estado = 'OK'; });
+        renderizarItemsChecklist();
+        mostrarToast('✅ Todos los puntos marcados como OK');
+      });
+
+      document.getElementById('contenedorItemsChecklist').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-chk-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.chkIdx);
+        const val = btn.dataset.chkVal;
+        estadoItemsChecklist[idx].estado = val;
+        renderizarItemsChecklist();
+      });
+
+      document.getElementById('contenedorItemsChecklist').addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-chk-obs-idx]');
+        if (!inp) return;
+        estadoItemsChecklist[Number(inp.dataset.chkObsIdx)].obs = inp.value;
+      });
+
+      document.getElementById('inputFotosChk').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const b64 = await comprimirImagenArchivo(file);
+          fotosTempChk.push(b64);
+        }
+        e.target.value = '';
+        renderizarPreviewFotosChk();
+      });
+
+      document.getElementById('previewFotosChk').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-foto-chk]');
+        if (!btn) return;
+        fotosTempChk.splice(Number(btn.dataset.delFotoChk), 1);
+        renderizarPreviewFotosChk();
+      });
+
+      document.getElementById('btnGuardarChecklist').addEventListener('click', () => {
+        const reg = recopilarDatosChecklistActual();
+        historialChecklists.unshift(reg);
+        guardarTodoLocalStorage();
+        renderizarHistorialChecklist();
+        mostrarToast(`✅ Check List ${reg.id} (${reg.tipo} ${reg.codigo}) guardado`);
+      });
+
+      document.getElementById('btnOrdenDesdeFallas').addEventListener('click', () => {
+        const reg = recopilarDatosChecklistActual();
+        if (!reg.fallas.length) {
+          mostrarToast('⚠️ No hay puntos marcados en FALLA para crear orden.');
+          return;
+        }
+        const resumenFallas = reg.fallas.map(f => `- ${f.nombre}${f.obs ? ': ' + f.obs : ''}`).join('\n');
+        mostrarVista('mantenimiento');
+        poblarSelectEquiposMnt(reg.equipoId);
+        document.getElementById('mntKm').value = reg.km;
+        document.getElementById('mntChofer').value = reg.chofer;
+        document.getElementById('mntDescripcion').value = `Fallas detectadas en Check List (${reg.id}):\n${resumenFallas}`;
+        mostrarToast('🛠️ Fallas cargadas en Entrada a Mantenimiento');
+      });
+
+      document.getElementById('btnWhatsappChecklistActual').addEventListener('click', () => {
+        const reg = recopilarDatosChecklistActual();
+        const listaFallasTxt = reg.fallas.length
+          ? reg.fallas.map(f => `  • ${f.nombre}${f.obs ? ' (' + f.obs + ')' : ''}`).join('\n')
+          : '  • Ninguna (Unidad sin novedades)';
+
+        const texto = [
+          `📋 *CHECK LIST TÉCNICO ${reg.tipo} - TLA*`,
+          `🚛 *Unidad:* ${reg.tipo} ${reg.codigo}`,
+          `📅 *Fecha:* ${reg.fecha}`,
+          `⏱️ *KM/Horómetro:* ${reg.km || 'N/A'}`,
+          `👤 *Inspector:* ${reg.inspector}`,
+          `✅ *Puntos OK:* ${reg.okCount} | ⚠️ *Fallas:* ${reg.fallasCount}`,
+          `🔎 *Fallas Reportadas:*`,
+          listaFallasTxt
+        ].join('\n');
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+      });
+
+      document.getElementById('listaHistorialChecklist').addEventListener('click', (e) => {
+        const btnWa = e.target.closest('[data-wa-chk]');
+        if (btnWa) {
+          const reg = historialChecklists[Number(btnWa.dataset.waChk)];
+          if (!reg) return;
+          const listaFallasTxt = reg.fallas.length
+            ? reg.fallas.map(f => `  • ${f.nombre}${f.obs ? ' (' + f.obs + ')' : ''}`).join('\n')
+            : '  • Ninguna';
+          const texto = [
+            `📋 *CHECK LIST ${reg.tipo} (${reg.id}) - TLA*`,
+            `🚛 *Unidad:* ${reg.tipo} ${reg.codigo}`,
+            `📅 *Fecha:* ${reg.fecha}`,
+            `👤 *Inspector:* ${reg.inspector}`,
+            `✅ *OK:* ${reg.okCount} | ⚠️ *Fallas:* ${reg.fallasCount}`,
+            `🔎 *Fallas:*\n${listaFallasTxt}`
+          ].join('\n');
+          window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+          return;
+        }
+
+        const btnDel = e.target.closest('[data-del-chk]');
+        if (btnDel) {
+          historialChecklists.splice(Number(btnDel.dataset.delChk), 1);
+          guardarTodoLocalStorage();
+          renderizarHistorialChecklist();
+          mostrarToast('🗑️ Check List eliminado');
+        }
+      });
+
+      // Eventos Base de Datos Flota
+      document.getElementById('btnNuevoEqDesdeFlota').addEventListener('click', () => abrirModalNuevoEquipo('flota'));
+      document.getElementById('btnWhatsappFlotaVista').addEventListener('click', enviarResumenGeneralWhatsApp);
+      document.getElementById('buscadorFlota').addEventListener('input', renderizarFlota);
+      document.getElementById('filtroTipoFlota').addEventListener('change', renderizarFlota);
+      document.getElementById('filtroEstatusFlota').addEventListener('change', renderizarFlota);
+
+      document.getElementById('contenedorFlota').addEventListener('change', (e) => {
+        const el = e.target.closest('[data-flota-idx]');
+        if (!el) return;
+        const idx = Number(el.dataset.flotaIdx);
+        const campo = el.dataset.flotaCampo;
+        if (!datosBase[idx]) return;
+        datosBase[idx][campo] = el.value;
+        guardarTodoLocalStorage();
+        if (campo === 'estatus') renderizarFlota();
+        mostrarToast('💾 Base de datos actualizada');
+      });
+
+      document.getElementById('contenedorFlota').addEventListener('click', (e) => {
+        const btnWa = e.target.closest('[data-wa-eq]');
+        if (btnWa) {
+          const eq = datosBase[Number(btnWa.dataset.waEq)];
+          if (!eq) return;
+          const texto = [
+            `🚛 *ESTATUS DE UNIDAD TLA*`,
+            `*Equipo:* ${eq.tipo} ${eq.codigo}`,
+            `*Estatus:* ${eq.estatus}`,
+            `*Ubicación:* ${eq.ubicacion}`,
+            `*KM/Horómetro:* ${eq.km}`,
+            `*Detalle:* ${eq.observacion}`
+          ].join('\n');
+          window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+          return;
+        }
+
+        const btnDel = e.target.closest('[data-del-eq]');
+        if (btnDel) {
+          datosBase.splice(Number(btnDel.dataset.delEq), 1);
+          guardarTodoLocalStorage();
+          renderizarFlota();
+          mostrarToast('🗑️ Equipo eliminado de la base');
+        }
+      });
+
+      // Eventos Modal Nuevo Equipo
+      document.getElementById('btnCerrarModalX').addEventListener('click', cerrarModalNuevoEquipo);
+      document.getElementById('btnCancelarModalEq').addEventListener('click', cerrarModalNuevoEquipo);
+      document.getElementById('formNuevoEquipo').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tipo = document.getElementById('nuevoEqTipo').value;
+        const codigo = document.getElementById('nuevoEqCodigo').value.trim().toUpperCase();
+        const estatus = document.getElementById('nuevoEqEstatus').value;
+        const km = document.getElementById('nuevoEqKm').value.trim() || 'N/A';
+        const ubicacion = document.getElementById('nuevoEqUbicacion').value.trim().toUpperCase() || 'LAGUNILLAS';
+        const observacion = document.getElementById('nuevoEqObs').value.trim() || 'Registrado desde aplicación';
+
+        if (!codigo) return;
+
+        const nuevo = {
+          id: 'eq-' + codigo + '-' + Date.now().toString().slice(-4),
+          tipo,
+          codigo,
+          estatus,
+          km,
+          ubicacion,
+          observacion
+        };
+
+        datosBase.unshift(nuevo);
+        guardarTodoLocalStorage();
+        cerrarModalNuevoEquipo();
+
+        if (origenModalEquipo === 'mantenimiento') {
+          poblarSelectEquiposMnt(nuevo.id);
+        } else if (origenModalEquipo === 'checklist') {
+          cambiarTipoChecklist(tipo, nuevo.id);
+        } else {
+          renderizarFlota();
+        }
+
+        mostrarToast(`✅ ${tipo} ${codigo} agregado a Base de Datos`);
+      });
+
+      // =========================================================
+      // 11. INICIALIZACIÓN
+      // =========================================================
+      cargarDatosLocalStorage();
+      setFechaActualMnt();
+      actualizarContadoresInicio();
+    });
+  </script>
+</body>
+</html>
