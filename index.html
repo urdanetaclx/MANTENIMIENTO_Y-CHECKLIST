@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sistema de Mantenimiento TLA - Flota</title>
+  <title>Sistema de Mantenimiento TLA / MEM - Flota</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
-            SISTEMA DE MANTENIMIENTO <span class="text-amber-400">TLA - FLOTA</span>
+            SISTEMA DE MANTENIMIENTO <span class="text-amber-400">TLA / MEM</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 font-medium">
             Control de Flota • Chutos, Vacuum y Cisternas
@@ -125,7 +125,7 @@
                 <span id="badgeOrdenesCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">0</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                Registrar ingreso, fallas reportadas, fotos de evidencia y envío directo por WhatsApp.
+                Registrar ingreso, fallas reportadas y envío directo por WhatsApp.
               </p>
               <button type="button" class="mt-3.5 btn-pill-blue touch-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow">
                 <span>▶️</span>
@@ -145,7 +145,7 @@
                 <span id="badgeFlotaCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">12</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                Ver, editar estatus, odómetro/KM y agregar equipos (CHUTOS, VACUUM, CISTERNAS).
+                Flota TLA / MEM: ver, editar estatus, KM y agregar equipos.
               </p>
               <button type="button" class="mt-3.5 btn-pill-blue touch-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow">
                 <span>▶️</span>
@@ -262,7 +262,7 @@
             <span>🛠️</span>
             <span>REGISTRAR ENTRADA A MANTENIMIENTO</span>
           </h2>
-          <p class="text-xs text-slate-500">Seleccione el equipo o agréguelo a la base de datos si no aparece en la lista.</p>
+          <p class="text-xs text-slate-500">Seleccione el equipo (TLA / MEM) o agréguelo a la base de datos si no aparece en la lista.</p>
         </div>
         <button type="button" id="btnNuevoEqDesdeMnt" class="touch-btn px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
           <span>➕</span>
@@ -273,15 +273,15 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Formulario -->
         <form id="formMantenimiento" class="lg:col-span-7 card-soft p-5 sm:p-6 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
               <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Equipo / Unidad *</label>
               <select id="mntEquipoSelect" required
                 class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
               </select>
             </div>
             <div>
-              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tipo de Vehículo</label>
+              <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Área / Tipo</label>
               <input id="mntTipo" type="text" readonly
                 class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 font-bold text-sm text-slate-700" />
             </div>
@@ -344,19 +344,6 @@
             <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Falla Reportada / Trabajo a Realizar *</label>
             <textarea id="mntDescripcion" rows="3" required placeholder="Describa la falla, piezas requeridas o trabajo programado..."
               class="w-full p-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
-          </div>
-
-          <!-- Evidencia Fotográfica -->
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-300">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase text-slate-700">📸 Evidencia Fotográfica (Cámara o Galería)</span>
-              <label class="touch-btn px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
-                <span>📷</span>
-                <span>Tomar / Subir Fotos</span>
-                <input type="file" id="inputFotosMnt" accept="image/*" multiple capture="environment" class="hidden" />
-              </label>
-            </div>
-            <div id="previewFotosMnt" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-3"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -461,19 +448,6 @@
         <!-- Contenedor de Ítems del Check List -->
         <div id="contenedorItemsChecklist" class="space-y-3"></div>
 
-        <!-- Fotos en Check List -->
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-300">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase text-slate-700">📸 Fotos de la Inspección (Opcional)</span>
-            <label class="touch-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
-              <span>📷</span>
-              <span>Capturar / Subir Foto</span>
-              <input type="file" id="inputFotosChk" accept="image/*" multiple capture="environment" class="hidden" />
-            </label>
-          </div>
-          <div id="previewFotosChk" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mt-3"></div>
-        </div>
-
         <!-- Acciones finales del Check List -->
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button type="button" id="btnGuardarChecklist" class="flex-1 touch-btn px-5 py-3 rounded-xl btn-pill-red font-extrabold text-sm flex items-center justify-center gap-2 shadow">
@@ -508,9 +482,9 @@
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <span>📋</span>
-            <span>BASE DE DATOS DE FLOTA (100% Editable)</span>
+            <span>BASE DE DATOS DE FLOTA — TLA / MEM</span>
           </h2>
-          <p class="text-xs text-slate-500">Modifique estatus, ubicación, KM/Horómetro o agregue nuevos equipos.</p>
+          <p class="text-xs text-slate-500">Modifique área (TLA / MEM), estatus, ubicación, KM o agregue nuevos equipos.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -527,8 +501,13 @@
 
       <!-- Filtros -->
       <div class="flex flex-wrap items-center gap-2">
-        <input id="buscadorFlota" type="text" placeholder="🔍 Buscar por código, tipo, ubicación o novedad..."
+        <input id="buscadorFlota" type="text" placeholder="🔍 Buscar por código, TLA, MEM, ubicación o novedad..."
           class="flex-1 min-w-[220px] touch-btn px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-medium shadow-sm" />
+        <select id="filtroAreaFlota" class="touch-btn px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-bold shadow-sm">
+          <option value="TODOS">Todas las Áreas (TLA / MEM)</option>
+          <option value="TLA">SOLO TLA</option>
+          <option value="MEM">SOLO MEM</option>
+        </select>
         <select id="filtroTipoFlota" class="touch-btn px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-bold shadow-sm">
           <option value="TODOS">Todos los Tipos</option>
           <option value="CHUTO">CHUTOS</option>
@@ -564,6 +543,13 @@
       <form id="formNuevoEquipo" class="space-y-3.5">
         <div class="grid grid-cols-2 gap-3">
           <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Área / Depto *</label>
+            <select id="nuevoEqArea" required class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="TLA">TLA</option>
+              <option value="MEM">MEM</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Tipo *</label>
             <select id="nuevoEqTipo" required class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
               <option value="CHUTO">CHUTO</option>
@@ -571,14 +557,14 @@
               <option value="CISTERNA">CISTERNA</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Código / Placa *</label>
             <input id="nuevoEqCodigo" type="text" required placeholder="Ej: 3590 o A80CW1J"
               class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase" />
           </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Estatus *</label>
             <select id="nuevoEqEstatus" required class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
@@ -586,17 +572,19 @@
               <option value="FUERA DE SERVICIO">FUERA DE SERVICIO</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">KM / Horómetro</label>
             <input id="nuevoEqKm" type="text" placeholder="Ej: 12450 o No marca"
               class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Ubicación Actual</label>
-          <input id="nuevoEqUbicacion" type="text" value="LAGUNILLAS"
-            class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Ubicación Actual</label>
+            <input id="nuevoEqUbicacion" type="text" value="LAGUNILLAS"
+              class="w-full touch-btn px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium" />
+          </div>
         </div>
 
         <div>
@@ -624,21 +612,21 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // =========================================================
-      // 1. DATOS BASE INICIALES (FLOTA REAL TLA)
+      // 1. DATOS BASE INICIALES (FLOTA REAL TLA / MEM)
       // =========================================================
       const FLOTA_INICIAL = [
-        { id: 'eq-3582', tipo: 'CHUTO', codigo: '3582', estatus: 'OPERATIVO', km: 'No marca', ubicacion: 'LA SALINA', observacion: 'Trabajos programados en La Salina' },
-        { id: 'eq-A78CW4J', tipo: 'CHUTO', codigo: 'A78CW4J', estatus: 'OPERATIVO', km: '13526', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
-        { id: 'eq-A78CW5J', tipo: 'CHUTO', codigo: 'A78CW5J', estatus: 'OPERATIVO', km: '1579.4', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
-        { id: 'eq-A79CW6J', tipo: 'CHUTO', codigo: 'A79CW6J', estatus: 'OPERATIVO', km: '3589.9', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
-        { id: 'eq-9003', tipo: 'CISTERNA', codigo: '9003', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
-        { id: 'eq-9006', tipo: 'CISTERNA', codigo: '9006', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
-        { id: 'eq-9004', tipo: 'CISTERNA', codigo: '9004', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas fuera de servicio' },
-        { id: 'eq-1933', tipo: 'VACUUM', codigo: '1933', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable' },
-        { id: 'eq-1935', tipo: 'VACUUM', codigo: '1935', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable Planta Eléctrica Punta Gorda' },
-        { id: 'eq-1928', tipo: 'VACUUM', codigo: '1928', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Coordinación Operacional' },
-        { id: 'eq-1927', tipo: 'VACUUM', codigo: '1927', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por correa mala y sistema eléctrico' },
-        { id: 'eq-1942', tipo: 'VACUUM', codigo: '1942', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por bomba de agua' }
+        { id: 'eq-3582', area: 'TLA', tipo: 'CHUTO', codigo: '3582', estatus: 'OPERATIVO', km: 'No marca', ubicacion: 'LA SALINA', observacion: 'Trabajos programados en La Salina' },
+        { id: 'eq-A78CW4J', area: 'TLA', tipo: 'CHUTO', codigo: 'A78CW4J', estatus: 'OPERATIVO', km: '13526', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-A78CW5J', area: 'TLA', tipo: 'CHUTO', codigo: 'A78CW5J', estatus: 'OPERATIVO', km: '1579.4', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-A79CW6J', area: 'TLA', tipo: 'CHUTO', codigo: 'A79CW6J', estatus: 'OPERATIVO', km: '3589.9', ubicacion: 'LAGUNILLAS', observacion: 'Operativo en Lagunillas' },
+        { id: 'eq-9003', area: 'TLA', tipo: 'CISTERNA', codigo: '9003', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
+        { id: 'eq-9006', area: 'TLA', tipo: 'CISTERNA', codigo: '9006', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas (Cargada)' },
+        { id: 'eq-9004', area: 'TLA', tipo: 'CISTERNA', codigo: '9004', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Tanque en Lagunillas fuera de servicio' },
+        { id: 'eq-1933', area: 'TLA', tipo: 'VACUUM', codigo: '1933', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable' },
+        { id: 'eq-1935', area: 'TLA', tipo: 'VACUUM', codigo: '1935', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Agua Potable Planta Eléctrica Punta Gorda' },
+        { id: 'eq-1928', area: 'TLA', tipo: 'VACUUM', codigo: '1928', estatus: 'OPERATIVO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Trabajos asignados Coordinación Operacional' },
+        { id: 'eq-1927', area: 'TLA', tipo: 'VACUUM', codigo: '1927', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por correa mala y sistema eléctrico' },
+        { id: 'eq-1942', area: 'TLA', tipo: 'VACUUM', codigo: '1942', estatus: 'FUERA DE SERVICIO', km: 'N/A', ubicacion: 'LAGUNILLAS', observacion: 'Fuera de servicio por bomba de agua' }
       ];
 
       // =========================================================
@@ -720,16 +708,14 @@
       // 3. ESTADO GLOBAL Y PERSISTENCIA
       // =========================================================
       const STORAGE_KEYS = {
-        flota: 'tla_flota_datos_base_v3',
-        ordenes: 'tla_ordenes_mantenimiento_v3',
-        checklists: 'tla_checklists_inspeccion_v3'
+        flota: 'tla_mem_flota_datos_base_v5',
+        ordenes: 'tla_mem_ordenes_mantenimiento_v5',
+        checklists: 'tla_mem_checklists_inspeccion_v5'
       };
 
       let datosBase = [];
       let ordenesMantenimiento = [];
       let historialChecklists = [];
-      let fotosTempMnt = [];
-      let fotosTempChk = [];
       let tipoChecklistActual = 'CHUTO';
       let estadoItemsChecklist = {};
       let origenModalEquipo = 'flota';
@@ -743,10 +729,16 @@
           .replace(/"/g, '&quot;');
       }
 
+      function normalizarArea(area) {
+        const up = String(area || 'TLA').trim().toUpperCase();
+        return up === 'MEM' ? 'MEM' : 'TLA';
+      }
+
       function cargarDatosLocalStorage() {
         try {
           const f = localStorage.getItem(STORAGE_KEYS.flota);
-          datosBase = f ? JSON.parse(f) : JSON.parse(JSON.stringify(FLOTA_INICIAL));
+          const raw = f ? JSON.parse(f) : JSON.parse(JSON.stringify(FLOTA_INICIAL));
+          datosBase = raw.map(eq => ({ ...eq, area: normalizarArea(eq.area) }));
           if (!f) localStorage.setItem(STORAGE_KEYS.flota, JSON.stringify(datosBase));
 
           const o = localStorage.getItem(STORAGE_KEYS.ordenes);
@@ -767,7 +759,7 @@
           localStorage.setItem(STORAGE_KEYS.ordenes, JSON.stringify(ordenesMantenimiento));
           localStorage.setItem(STORAGE_KEYS.checklists, JSON.stringify(historialChecklists));
         } catch (e) {
-          mostrarToast('⚠️ Almacenamiento lleno. Exporte respaldo JSON y reduzca fotos.');
+          mostrarToast('⚠️ Almacenamiento lleno. Exporte respaldo JSON.');
         }
         actualizarContadoresInicio();
       }
@@ -822,36 +814,7 @@
       }
 
       // =========================================================
-      // 5. COMPRESIÓN DE IMÁGENES EN CANVAS
-      // =========================================================
-      function comprimirImagenArchivo(file) {
-        return new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const maxDim = 900;
-              let w = img.width;
-              let h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                else { w = Math.round((w * maxDim) / h); h = maxDim; }
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', 0.72));
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      // =========================================================
-      // 6. MÓDULO: ENTRADA A MANTENIMIENTO
+      // 5. MÓDULO: ENTRADA A MANTENIMIENTO
       // =========================================================
       function setFechaActualMnt() {
         const now = new Date();
@@ -863,7 +826,7 @@
         const sel = document.getElementById('mntEquipoSelect');
         const previo = idSeleccionar || sel.value;
         sel.innerHTML = datosBase.map(eq =>
-          `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — [${escapeHtml(eq.estatus)}]</option>`
+          `<option value="${escapeHtml(eq.id)}">[${escapeHtml(normalizarArea(eq.area))}] ${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — (${escapeHtml(eq.estatus)})</option>`
         ).join('');
         if (previo && datosBase.some(e => e.id === previo)) sel.value = previo;
         alSeleccionarEquipoMnt();
@@ -873,20 +836,9 @@
         const id = document.getElementById('mntEquipoSelect').value;
         const eq = datosBase.find(e => e.id === id);
         if (!eq) return;
-        document.getElementById('mntTipo').value = eq.tipo;
+        document.getElementById('mntTipo').value = `${normalizarArea(eq.area)} • ${eq.tipo}`;
         document.getElementById('mntKm').value = eq.km || '';
         document.getElementById('mntUbicacion').value = eq.ubicacion || '';
-      }
-
-      function renderizarPreviewFotosMnt() {
-        const cont = document.getElementById('previewFotosMnt');
-        cont.innerHTML = fotosTempMnt.map((src, idx) => `
-          <div class="relative rounded-xl overflow-hidden border border-slate-300 aspect-square bg-white">
-            <img src="${src}" class="w-full h-full object-cover" />
-            <button type="button" data-del-foto-mnt="${idx}"
-              class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">✕</button>
-          </div>
-        `).join('');
       }
 
       function renderizarOrdenesMnt() {
@@ -901,6 +853,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-800">${escapeHtml(ord.id)}</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 ml-1">${escapeHtml(normalizarArea(ord.area))}</span>
                 <h4 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(ord.tipo)} ${escapeHtml(ord.codigo)}</h4>
                 <p class="text-[11px] text-slate-500">${escapeHtml((ord.fecha || '').replace('T', ' '))} • ${escapeHtml(ord.ubicacion)}</p>
               </div>
@@ -911,12 +864,6 @@
 
             <p class="text-xs font-bold text-slate-700">${escapeHtml(ord.clase)}</p>
             <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 whitespace-pre-line">${escapeHtml(ord.descripcion)}</p>
-
-            ${ord.fotos && ord.fotos.length ? `
-              <div class="flex gap-2 overflow-x-auto py-1">
-                ${ord.fotos.map(f => `<img src="${f}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 shrink-0" />`).join('')}
-              </div>
-            ` : ''}
 
             <div class="flex items-center justify-between pt-1 border-t border-slate-100">
               <button type="button" data-wa-ord="${idx}" class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold flex items-center gap-1.5">
@@ -930,7 +877,7 @@
       }
 
       // =========================================================
-      // 7. MÓDULO: CHECK LIST SEPARADO
+      // 6. MÓDULO: CHECK LIST SEPARADO
       // =========================================================
       function abrirChecklist(tipo) {
         mostrarVista('checklist');
@@ -961,7 +908,7 @@
         const lista = filtrados.length ? filtrados : datosBase;
 
         sel.innerHTML = lista.map(eq =>
-          `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — [${escapeHtml(eq.estatus)}]</option>`
+          `<option value="${escapeHtml(eq.id)}">[${escapeHtml(normalizarArea(eq.area))}] ${escapeHtml(eq.tipo)} ${escapeHtml(eq.codigo)} — (${escapeHtml(eq.estatus)})</option>`
         ).join('');
         if (idEquipoSeleccionar && lista.some(e => e.id === idEquipoSeleccionar)) {
           sel.value = idEquipoSeleccionar;
@@ -973,8 +920,6 @@
           estadoItemsChecklist[idx] = { estado: '', obs: '' };
         });
 
-        fotosTempChk = [];
-        renderizarPreviewFotosChk();
         renderizarItemsChecklist();
         renderizarHistorialChecklist();
       }
@@ -1047,17 +992,6 @@
         document.getElementById('resumenNaBadge').textContent = `N/A: ${na}`;
       }
 
-      function renderizarPreviewFotosChk() {
-        const cont = document.getElementById('previewFotosChk');
-        cont.innerHTML = fotosTempChk.map((src, idx) => `
-          <div class="relative rounded-xl overflow-hidden border border-slate-300 aspect-square bg-white">
-            <img src="${src}" class="w-full h-full object-cover" />
-            <button type="button" data-del-foto-chk="${idx}"
-              class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center shadow">✕</button>
-          </div>
-        `).join('');
-      }
-
       function recopilarDatosChecklistActual() {
         const idEq = document.getElementById('chkEquipoSelect').value;
         const eq = datosBase.find(x => x.id === idEq);
@@ -1075,6 +1009,7 @@
 
         return {
           id: 'CHK-' + Date.now().toString().slice(-6),
+          area: eq ? normalizarArea(eq.area) : 'TLA',
           tipo: tipoChecklistActual,
           equipoId: eq ? eq.id : '',
           codigo: eq ? eq.codigo : 'N/A',
@@ -1085,8 +1020,7 @@
           okCount,
           fallasCount: fallas.length,
           fallas,
-          detalle,
-          fotos: [...fotosTempChk]
+          detalle
         };
       }
 
@@ -1107,6 +1041,7 @@
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-800">${escapeHtml(chk.id)}</span>
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 ml-1">${escapeHtml(normalizarArea(chk.area))}</span>
                   <h4 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(chk.tipo)} ${escapeHtml(chk.codigo)}</h4>
                   <p class="text-[11px] text-slate-500">${escapeHtml(chk.fecha)} • Inspector: ${escapeHtml(chk.inspector)}</p>
                 </div>
@@ -1136,10 +1071,11 @@
       }
 
       // =========================================================
-      // 8. MÓDULO: BASE DE DATOS DE FLOTA Y ALTA RÁPIDA
+      // 7. MÓDULO: BASE DE DATOS DE FLOTA (TLA / MEM) Y ALTA RÁPIDA
       // =========================================================
       function abrirModalNuevoEquipo(origen) {
         origenModalEquipo = origen;
+        document.getElementById('nuevoEqArea').value = 'TLA';
         if (origen === 'checklist') {
           document.getElementById('nuevoEqTipo').value = tipoChecklistActual;
         }
@@ -1155,28 +1091,35 @@
 
       function renderizarFlota() {
         const q = (document.getElementById('buscadorFlota').value || '').toLowerCase();
+        const fArea = document.getElementById('filtroAreaFlota').value;
         const fTipo = document.getElementById('filtroTipoFlota').value;
         const fEst = document.getElementById('filtroEstatusFlota').value;
 
         const filtrados = datosBase.filter(eq => {
-          const matchTexto = `${eq.tipo} ${eq.codigo} ${eq.ubicacion} ${eq.observacion}`.toLowerCase().includes(q);
+          const areaEq = normalizarArea(eq.area);
+          const matchTexto = `${areaEq} ${eq.tipo} ${eq.codigo} ${eq.ubicacion} ${eq.observacion}`.toLowerCase().includes(q);
+          const matchArea = fArea === 'TODOS' || areaEq === fArea;
           const matchTipo = fTipo === 'TODOS' || eq.tipo === fTipo;
           const matchEst = fEst === 'TODOS' || eq.estatus === fEst;
-          return matchTexto && matchTipo && matchEst;
+          return matchTexto && matchArea && matchTipo && matchEst;
         });
 
         const cont = document.getElementById('contenedorFlota');
         cont.innerHTML = filtrados.map(eq => {
           const idx = datosBase.findIndex(x => x.id === eq.id);
           const op = eq.estatus === 'OPERATIVO';
+          const areaEq = normalizarArea(eq.area);
           return `
             <div class="card-soft p-4 space-y-3 border-l-4 ${op ? 'border-l-emerald-500' : 'border-l-red-600'}">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="text-xl">${eq.tipo === 'CHUTO' ? '🚛' : eq.tipo === 'VACUUM' ? '🛢️' : '💧'}</span>
                   <div>
-                    <span class="text-[11px] font-extrabold text-slate-400 uppercase">${escapeHtml(eq.tipo)}</span>
-                    <h4 class="text-base font-extrabold text-slate-900 leading-none">${escapeHtml(eq.codigo)}</h4>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-blue-900 text-amber-300 uppercase">${escapeHtml(areaEq)}</span>
+                      <span class="text-[11px] font-extrabold text-slate-400 uppercase">${escapeHtml(eq.tipo)}</span>
+                    </div>
+                    <h4 class="text-base font-extrabold text-slate-900 leading-tight mt-0.5">${escapeHtml(eq.codigo)}</h4>
                   </div>
                 </div>
 
@@ -1187,14 +1130,22 @@
                 </select>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase">Área</label>
+                  <select data-flota-idx="${idx}" data-flota-campo="area"
+                    class="w-full px-2 py-1.5 rounded-lg border border-slate-200 font-extrabold text-slate-800 bg-slate-50">
+                    <option value="TLA" ${areaEq === 'TLA' ? 'selected' : ''}>TLA</option>
+                    <option value="MEM" ${areaEq === 'MEM' ? 'selected' : ''}>MEM</option>
+                  </select>
+                </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-400 uppercase">Ubicación</label>
                   <input type="text" data-flota-idx="${idx}" data-flota-campo="ubicacion" value="${escapeHtml(eq.ubicacion)}"
                     class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800 bg-slate-50" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-400 uppercase">KM / Horómetro</label>
+                  <label class="block text-[10px] font-bold text-slate-400 uppercase">KM / Horóm.</label>
                   <input type="text" data-flota-idx="${idx}" data-flota-campo="km" value="${escapeHtml(eq.km)}"
                     class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold text-slate-800 bg-slate-50" />
                 </div>
@@ -1222,11 +1173,11 @@
         const op = datosBase.filter(e => e.estatus === 'OPERATIVO');
         const fs = datosBase.filter(e => e.estatus !== 'OPERATIVO');
 
-        const txtOp = op.map(e => `✅ ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
-        const txtFs = fs.map(e => `🔴 ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
+        const txtOp = op.map(e => `✅ [${normalizarArea(e.area)}] ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
+        const txtFs = fs.map(e => `🔴 [${normalizarArea(e.area)}] ${e.tipo} *${e.codigo}* (${e.ubicacion}) - ${e.observacion}`).join('\n');
 
         const texto = [
-          `📊 *REPORTE CONSOLIDADO DE FLOTA TLA*`,
+          `📊 *REPORTE CONSOLIDADO DE FLOTA TLA / MEM*`,
           `Total: ${datosBase.length} | Operativos: ${op.length} | Fuera de Servicio: ${fs.length}`,
           ``,
           `*UNIDADES OPERATIVAS (${op.length}):*`,
@@ -1240,34 +1191,34 @@
       }
 
       // =========================================================
-      // 9. EXPORTACIÓN EXCEL (.XLS) Y RESPALDO .JSON
+      // 8. EXPORTACIÓN EXCEL (.XLS) Y RESPALDO .JSON
       // =========================================================
       function exportarExcelXLS() {
         const html = `
           <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
           <head><meta charset="UTF-8"></head><body>
-          <h3>BASE DE DATOS DE FLOTA TLA</h3>
+          <h3>BASE DE DATOS DE FLOTA TLA / MEM</h3>
           <table border="1">
             <tr style="background:#06132b;color:#fff;font-weight:bold;">
-              <th>TIPO</th><th>CODIGO</th><th>ESTATUS</th><th>KM / HOROMETRO</th><th>UBICACION</th><th>OBSERVACION</th>
+              <th>AREA</th><th>TIPO</th><th>CODIGO</th><th>ESTATUS</th><th>KM / HOROMETRO</th><th>UBICACION</th><th>OBSERVACION</th>
             </tr>
-            ${datosBase.map(e => `<tr><td>${escapeHtml(e.tipo)}</td><td>${escapeHtml(e.codigo)}</td><td>${escapeHtml(e.estatus)}</td><td>${escapeHtml(e.km)}</td><td>${escapeHtml(e.ubicacion)}</td><td>${escapeHtml(e.observacion)}</td></tr>`).join('')}
+            ${datosBase.map(e => `<tr><td>${escapeHtml(normalizarArea(e.area))}</td><td>${escapeHtml(e.tipo)}</td><td>${escapeHtml(e.codigo)}</td><td>${escapeHtml(e.estatus)}</td><td>${escapeHtml(e.km)}</td><td>${escapeHtml(e.ubicacion)}</td><td>${escapeHtml(e.observacion)}</td></tr>`).join('')}
           </table>
           <br/>
           <h3>ENTRADAS A MANTENIMIENTO</h3>
           <table border="1">
             <tr style="background:#1e40af;color:#fff;font-weight:bold;">
-              <th>ORDEN</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>KM</th><th>UBICACION</th><th>CLASE</th><th>ESTATUS</th><th>SUPERVISOR</th><th>DESCRIPCION</th>
+              <th>ORDEN</th><th>AREA</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>KM</th><th>UBICACION</th><th>CLASE</th><th>ESTATUS</th><th>SUPERVISOR</th><th>DESCRIPCION</th>
             </tr>
-            ${ordenesMantenimiento.map(o => `<tr><td>${escapeHtml(o.id)}</td><td>${escapeHtml(o.tipo)}</td><td>${escapeHtml(o.codigo)}</td><td>${escapeHtml(o.fecha)}</td><td>${escapeHtml(o.km)}</td><td>${escapeHtml(o.ubicacion)}</td><td>${escapeHtml(o.clase)}</td><td>${escapeHtml(o.estatusUnidad)}</td><td>${escapeHtml(o.supervisor)}</td><td>${escapeHtml(o.descripcion)}</td></tr>`).join('')}
+            ${ordenesMantenimiento.map(o => `<tr><td>${escapeHtml(o.id)}</td><td>${escapeHtml(normalizarArea(o.area))}</td><td>${escapeHtml(o.tipo)}</td><td>${escapeHtml(o.codigo)}</td><td>${escapeHtml(o.fecha)}</td><td>${escapeHtml(o.km)}</td><td>${escapeHtml(o.ubicacion)}</td><td>${escapeHtml(o.clase)}</td><td>${escapeHtml(o.estatusUnidad)}</td><td>${escapeHtml(o.supervisor)}</td><td>${escapeHtml(o.descripcion)}</td></tr>`).join('')}
           </table>
           <br/>
           <h3>CHECK LISTS REALIZADOS</h3>
           <table border="1">
             <tr style="background:#de0a26;color:#fff;font-weight:bold;">
-              <th>ID</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>INSPECTOR</th><th>PUNTOS OK</th><th>FALLAS</th><th>DETALLE FALLAS</th>
+              <th>ID</th><th>AREA</th><th>TIPO</th><th>CODIGO</th><th>FECHA</th><th>INSPECTOR</th><th>PUNTOS OK</th><th>FALLAS</th><th>DETALLE FALLAS</th>
             </tr>
-            ${historialChecklists.map(c => `<tr><td>${escapeHtml(c.id)}</td><td>${escapeHtml(c.tipo)}</td><td>${escapeHtml(c.codigo)}</td><td>${escapeHtml(c.fecha)}</td><td>${escapeHtml(c.inspector)}</td><td>${c.okCount}</td><td>${c.fallasCount}</td><td>${escapeHtml(c.fallas.map(f => f.nombre).join('; '))}</td></tr>`).join('')}
+            ${historialChecklists.map(c => `<tr><td>${escapeHtml(c.id)}</td><td>${escapeHtml(normalizarArea(c.area))}</td><td>${escapeHtml(c.tipo)}</td><td>${escapeHtml(c.codigo)}</td><td>${escapeHtml(c.fecha)}</td><td>${escapeHtml(c.inspector)}</td><td>${c.okCount}</td><td>${c.fallasCount}</td><td>${escapeHtml(c.fallas.map(f => f.nombre).join('; '))}</td></tr>`).join('')}
           </table>
           </body></html>
         `;
@@ -1276,7 +1227,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Reporte_Mantenimiento_TLA_${new Date().toISOString().slice(0, 10)}.xls`;
+        a.download = `Reporte_Mantenimiento_TLA_MEM_${new Date().toISOString().slice(0, 10)}.xls`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1295,7 +1246,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Respaldo_TLA_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `Respaldo_TLA_MEM_${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1304,19 +1255,17 @@
       }
 
       // =========================================================
-      // 10. ASIGNACIÓN DE EVENTOS (100% INTERACTIVO)
+      // 9. ASIGNACIÓN DE EVENTOS
       // =========================================================
       document.getElementById('btnLogoInicio').addEventListener('click', () => mostrarVista('inicio'));
       document.getElementById('btnVolverInicio').addEventListener('click', () => mostrarVista('inicio'));
 
-      // Tarjetas del inicio
       document.getElementById('cardIrMantenimiento').addEventListener('click', () => mostrarVista('mantenimiento'));
       document.getElementById('cardIrFlota').addEventListener('click', () => mostrarVista('flota'));
       document.getElementById('cardChkChuto').addEventListener('click', () => abrirChecklist('CHUTO'));
       document.getElementById('cardChkVacuum').addEventListener('click', () => abrirChecklist('VACUUM'));
       document.getElementById('cardChkCisterna').addEventListener('click', () => abrirChecklist('CISTERNA'));
 
-      // Barra de reportes
       document.getElementById('btnExportarExcel').addEventListener('click', exportarExcelXLS);
       document.getElementById('btnWhatsappFlotaInicio').addEventListener('click', enviarResumenGeneralWhatsApp);
       document.getElementById('btnExportarJSON').addEventListener('click', exportarJSON);
@@ -1327,7 +1276,9 @@
         reader.onload = (ev) => {
           try {
             const data = JSON.parse(ev.target.result);
-            if (Array.isArray(data.datosBase)) datosBase = data.datosBase;
+            if (Array.isArray(data.datosBase)) {
+              datosBase = data.datosBase.map(eq => ({ ...eq, area: normalizarArea(eq.area) }));
+            }
             if (Array.isArray(data.ordenesMantenimiento)) ordenesMantenimiento = data.ordenesMantenimiento;
             if (Array.isArray(data.historialChecklists)) historialChecklists = data.historialChecklists;
             guardarTodoLocalStorage();
@@ -1341,27 +1292,9 @@
         e.target.value = '';
       });
 
-      // Eventos Mantenimiento
       document.getElementById('btnNuevoEqDesdeMnt').addEventListener('click', () => abrirModalNuevoEquipo('mantenimiento'));
       document.getElementById('mntEquipoSelect').addEventListener('change', alSeleccionarEquipoMnt);
       document.getElementById('btnExcelHistorialMnt').addEventListener('click', exportarExcelXLS);
-
-      document.getElementById('inputFotosMnt').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
-        for (const file of files) {
-          const b64 = await comprimirImagenArchivo(file);
-          fotosTempMnt.push(b64);
-        }
-        e.target.value = '';
-        renderizarPreviewFotosMnt();
-      });
-
-      document.getElementById('previewFotosMnt').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-del-foto-mnt]');
-        if (!btn) return;
-        fotosTempMnt.splice(Number(btn.dataset.delFotoMnt), 1);
-        renderizarPreviewFotosMnt();
-      });
 
       document.getElementById('formMantenimiento').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1373,9 +1306,11 @@
         const kmVal = document.getElementById('mntKm').value.trim() || eq.km;
         const ubiVal = document.getElementById('mntUbicacion').value.trim() || eq.ubicacion;
         const descVal = document.getElementById('mntDescripcion').value.trim();
+        const areaEq = normalizarArea(eq.area);
 
         const orden = {
           id: 'ORD-' + Date.now().toString().slice(-6),
+          area: areaEq,
           equipoId: eq.id,
           tipo: eq.tipo,
           codigo: eq.codigo,
@@ -1386,8 +1321,7 @@
           estatusUnidad: nuevoEstatus,
           supervisor: document.getElementById('mntSupervisor').value.trim(),
           chofer: document.getElementById('mntChofer').value.trim(),
-          descripcion: descVal,
-          fotos: [...fotosTempMnt]
+          descripcion: descVal
         };
 
         ordenesMantenimiento.unshift(orden);
@@ -1401,20 +1335,19 @@
         renderizarOrdenesMnt();
 
         document.getElementById('mntDescripcion').value = '';
-        fotosTempMnt = [];
-        renderizarPreviewFotosMnt();
         setFechaActualMnt();
-        mostrarToast(`✅ Entrada ${orden.id} guardada para ${eq.tipo} ${eq.codigo}`);
+        mostrarToast(`✅ Entrada ${orden.id} guardada para [${areaEq}] ${eq.tipo} ${eq.codigo}`);
       });
 
       document.getElementById('btnWhatsappBorradorMnt').addEventListener('click', () => {
         const idEq = document.getElementById('mntEquipoSelect').value;
         const eq = datosBase.find(x => x.id === idEq);
         if (!eq) return;
+        const areaEq = normalizarArea(eq.area);
 
         const texto = [
-          `🛠️ *REPORTE ENTRADA A MANTENIMIENTO - TLA*`,
-          `🚛 *Unidad:* ${eq.tipo} ${eq.codigo}`,
+          `🛠️ *REPORTE ENTRADA A MANTENIMIENTO (${areaEq})*`,
+          `🚛 *Unidad:* [${areaEq}] ${eq.tipo} ${eq.codigo}`,
           `📍 *Ubicación:* ${document.getElementById('mntUbicacion').value || eq.ubicacion}`,
           `⏱️ *KM/Horómetro:* ${document.getElementById('mntKm').value || eq.km}`,
           `🔧 *Tipo Mnt:* ${document.getElementById('mntClase').value}`,
@@ -1431,9 +1364,10 @@
         if (btnWa) {
           const ord = ordenesMantenimiento[Number(btnWa.dataset.waOrd)];
           if (!ord) return;
+          const areaEq = normalizarArea(ord.area);
           const texto = [
-            `🛠️ *ENTRADA A MANTENIMIENTO (${ord.id}) - TLA*`,
-            `🚛 *Unidad:* ${ord.tipo} ${ord.codigo}`,
+            `🛠️ *ENTRADA A MANTENIMIENTO (${ord.id}) - ${areaEq}*`,
+            `🚛 *Unidad:* [${areaEq}] ${ord.tipo} ${ord.codigo}`,
             `📅 *Fecha:* ${(ord.fecha || '').replace('T', ' ')}`,
             `📍 *Ubicación:* ${ord.ubicacion}`,
             `⏱️ *KM/Horómetro:* ${ord.km}`,
@@ -1455,7 +1389,6 @@
         }
       });
 
-      // Eventos Check List
       document.getElementById('tabChk-CHUTO').addEventListener('click', () => cambiarTipoChecklist('CHUTO'));
       document.getElementById('tabChk-VACUUM').addEventListener('click', () => cambiarTipoChecklist('VACUUM'));
       document.getElementById('tabChk-CISTERNA').addEventListener('click', () => cambiarTipoChecklist('CISTERNA'));
@@ -1484,29 +1417,12 @@
         estadoItemsChecklist[Number(inp.dataset.chkObsIdx)].obs = inp.value;
       });
 
-      document.getElementById('inputFotosChk').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
-        for (const file of files) {
-          const b64 = await comprimirImagenArchivo(file);
-          fotosTempChk.push(b64);
-        }
-        e.target.value = '';
-        renderizarPreviewFotosChk();
-      });
-
-      document.getElementById('previewFotosChk').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-del-foto-chk]');
-        if (!btn) return;
-        fotosTempChk.splice(Number(btn.dataset.delFotoChk), 1);
-        renderizarPreviewFotosChk();
-      });
-
       document.getElementById('btnGuardarChecklist').addEventListener('click', () => {
         const reg = recopilarDatosChecklistActual();
         historialChecklists.unshift(reg);
         guardarTodoLocalStorage();
         renderizarHistorialChecklist();
-        mostrarToast(`✅ Check List ${reg.id} (${reg.tipo} ${reg.codigo}) guardado`);
+        mostrarToast(`✅ Check List ${reg.id} ([${reg.area}] ${reg.tipo} ${reg.codigo}) guardado`);
       });
 
       document.getElementById('btnOrdenDesdeFallas').addEventListener('click', () => {
@@ -1531,8 +1447,8 @@
           : '  • Ninguna (Unidad sin novedades)';
 
         const texto = [
-          `📋 *CHECK LIST TÉCNICO ${reg.tipo} - TLA*`,
-          `🚛 *Unidad:* ${reg.tipo} ${reg.codigo}`,
+          `📋 *CHECK LIST TÉCNICO ${reg.tipo} (${reg.area})*`,
+          `🚛 *Unidad:* [${reg.area}] ${reg.tipo} ${reg.codigo}`,
           `📅 *Fecha:* ${reg.fecha}`,
           `⏱️ *KM/Horómetro:* ${reg.km || 'N/A'}`,
           `👤 *Inspector:* ${reg.inspector}`,
@@ -1549,12 +1465,13 @@
         if (btnWa) {
           const reg = historialChecklists[Number(btnWa.dataset.waChk)];
           if (!reg) return;
+          const areaEq = normalizarArea(reg.area);
           const listaFallasTxt = reg.fallas.length
             ? reg.fallas.map(f => `  • ${f.nombre}${f.obs ? ' (' + f.obs + ')' : ''}`).join('\n')
             : '  • Ninguna';
           const texto = [
-            `📋 *CHECK LIST ${reg.tipo} (${reg.id}) - TLA*`,
-            `🚛 *Unidad:* ${reg.tipo} ${reg.codigo}`,
+            `📋 *CHECK LIST ${reg.tipo} (${reg.id}) - ${areaEq}*`,
+            `🚛 *Unidad:* [${areaEq}] ${reg.tipo} ${reg.codigo}`,
             `📅 *Fecha:* ${reg.fecha}`,
             `👤 *Inspector:* ${reg.inspector}`,
             `✅ *OK:* ${reg.okCount} | ⚠️ *Fallas:* ${reg.fallasCount}`,
@@ -1573,10 +1490,10 @@
         }
       });
 
-      // Eventos Base de Datos Flota
       document.getElementById('btnNuevoEqDesdeFlota').addEventListener('click', () => abrirModalNuevoEquipo('flota'));
       document.getElementById('btnWhatsappFlotaVista').addEventListener('click', enviarResumenGeneralWhatsApp);
       document.getElementById('buscadorFlota').addEventListener('input', renderizarFlota);
+      document.getElementById('filtroAreaFlota').addEventListener('change', renderizarFlota);
       document.getElementById('filtroTipoFlota').addEventListener('change', renderizarFlota);
       document.getElementById('filtroEstatusFlota').addEventListener('change', renderizarFlota);
 
@@ -1586,9 +1503,9 @@
         const idx = Number(el.dataset.flotaIdx);
         const campo = el.dataset.flotaCampo;
         if (!datosBase[idx]) return;
-        datosBase[idx][campo] = el.value;
+        datosBase[idx][campo] = campo === 'area' ? normalizarArea(el.value) : el.value;
         guardarTodoLocalStorage();
-        if (campo === 'estatus') renderizarFlota();
+        if (campo === 'estatus' || campo === 'area') renderizarFlota();
         mostrarToast('💾 Base de datos actualizada');
       });
 
@@ -1597,9 +1514,10 @@
         if (btnWa) {
           const eq = datosBase[Number(btnWa.dataset.waEq)];
           if (!eq) return;
+          const areaEq = normalizarArea(eq.area);
           const texto = [
-            `🚛 *ESTATUS DE UNIDAD TLA*`,
-            `*Equipo:* ${eq.tipo} ${eq.codigo}`,
+            `🚛 *ESTATUS DE UNIDAD (${areaEq})*`,
+            `*Equipo:* [${areaEq}] ${eq.tipo} ${eq.codigo}`,
             `*Estatus:* ${eq.estatus}`,
             `*Ubicación:* ${eq.ubicacion}`,
             `*KM/Horómetro:* ${eq.km}`,
@@ -1618,11 +1536,11 @@
         }
       });
 
-      // Eventos Modal Nuevo Equipo
       document.getElementById('btnCerrarModalX').addEventListener('click', cerrarModalNuevoEquipo);
       document.getElementById('btnCancelarModalEq').addEventListener('click', cerrarModalNuevoEquipo);
       document.getElementById('formNuevoEquipo').addEventListener('submit', (e) => {
         e.preventDefault();
+        const area = normalizarArea(document.getElementById('nuevoEqArea').value);
         const tipo = document.getElementById('nuevoEqTipo').value;
         const codigo = document.getElementById('nuevoEqCodigo').value.trim().toUpperCase();
         const estatus = document.getElementById('nuevoEqEstatus').value;
@@ -1633,7 +1551,8 @@
         if (!codigo) return;
 
         const nuevo = {
-          id: 'eq-' + codigo + '-' + Date.now().toString().slice(-4),
+          id: 'eq-' + area + '-' + codigo + '-' + Date.now().toString().slice(-4),
+          area,
           tipo,
           codigo,
           estatus,
@@ -1654,11 +1573,11 @@
           renderizarFlota();
         }
 
-        mostrarToast(`✅ ${tipo} ${codigo} agregado a Base de Datos`);
+        mostrarToast(`✅ [${area}] ${tipo} ${codigo} agregado a Base de Datos`);
       });
 
       // =========================================================
-      // 11. INICIALIZACIÓN
+      // 10. INICIALIZACIÓN
       // =========================================================
       cargarDatosLocalStorage();
       setFechaActualMnt();
